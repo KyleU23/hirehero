@@ -488,9 +488,6 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
                 </div>
               </div>
             ))}
-            <div style={{ marginTop: 16, padding: "12px 14px", background: T.surface2, borderRadius: 10, border: `1px solid ${T.border}` }}>
-              <p style={{ fontSize: 12, fontWeight: 500, color: T.muted, lineHeight: 1.6 }}>Coming soon — Secure escrow payments. Your money stays protected until the job is done to your satisfaction.</p>
-            </div>
           </div>
         </div>
 
@@ -649,15 +646,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
   const screens = [
     // Account
     <div className="fu" key="c0">
-      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 4 }}>Create Account</h2>
-      <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 20 }}>Free to join. No fees until you're earning.</p>
-      <div style={{ background: T.green + "15", border: `1px solid ${T.green}40`, borderRadius: 10, padding: "12px 14px", marginBottom: 18, display: "flex", gap: 10 }}>
-        <span style={{ fontSize: 18 }}></span>
-        <div>
-          <p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>100% Free to start</p>
-          <p style={{ fontSize: 12, color: T.muted, fontWeight: 500 }}>We only make money when you do. No hidden fees ever.</p>
-        </div>
-      </div>
+      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 20 }}>Create Account</h2>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         <Field label="First Name" icon="" error={errors.firstName} T={T}><input style={iS(T)} placeholder="" value={d.firstName || ""} onChange={e => u("firstName", e.target.value)} /></Field>
         <Field label="Last Name" icon="" error={errors.lastName} T={T}><input style={iS(T)} placeholder="" value={d.lastName || ""} onChange={e => u("lastName", e.target.value)} /></Field>
