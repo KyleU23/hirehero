@@ -488,8 +488,8 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
                 </div>
               </div>
             ))}
-            <div style={{ marginTop: 16, padding: "12px 14px", background: T.accentGlow, borderRadius: 10, border: `1px solid ${T.accent}30` }}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: T.accent }}>Coming Soon — Secure escrow payments. Your money stays protected until the job is done to your satisfaction.</p>
+            <div style={{ marginTop: 16, padding: "12px 14px", background: T.surface2, borderRadius: 10, border: `1px solid ${T.border}` }}>
+              <p style={{ fontSize: 12, fontWeight: 500, color: T.muted, lineHeight: 1.6 }}>Coming soon — Secure escrow payments. Your money stays protected until the job is done to your satisfaction.</p>
             </div>
           </div>
         </div>
