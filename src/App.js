@@ -126,6 +126,7 @@ const H_STEPS = ["Account", "Address", "Done"];
 const UNSPLASH = {
   hero: "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800",
   tools: "https://images.pexels.com/photos/1249611/pexels-photo-1249611.jpeg?auto=compress&cs=tinysrgb&w=600",
+  powerwash: "https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg?auto=compress&cs=tinysrgb&w=600",
   home: "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=600",
   handyman1: "https://images.pexels.com/photos/3862132/pexels-photo-3862132.jpeg?auto=compress&cs=tinysrgb&w=400",
   handyman2: "https://images.pexels.com/photos/2760243/pexels-photo-2760243.jpeg?auto=compress&cs=tinysrgb&w=400",
@@ -454,9 +455,14 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
             borderRadius: 16, padding: 0, cursor: "pointer", overflow: "hidden",
             boxShadow: T.shadow, textAlign: "center", transition: "transform 0.2s",
           }}>
-            <div style={{ position: "relative", height: 120, overflow: "hidden" }}>
-              <img src={UNSPLASH.tools} alt="Tools" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.75) 100%)" }} />
+            <div style={{ position: "relative", height: 120, overflow: "hidden", display: "flex" }}>
+              <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
+                <img src={UNSPLASH.tools} alt="Tools" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+              <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
+                <img src={UNSPLASH.powerwash} alt="Power Washing" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(15,23,42,0.2) 0%, rgba(15,23,42,0.8) 100%)" }} />
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
                 <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Service Pro</p>
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Browse jobs, place bids, get hired</p>
@@ -482,6 +488,9 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
                 </div>
               </div>
             ))}
+            <div style={{ marginTop: 16, padding: "12px 14px", background: T.accentGlow, borderRadius: 10, border: `1px solid ${T.accent}30` }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: T.accent }}>Coming Soon — Secure escrow payments. Your money stays protected until the job is done to your satisfaction.</p>
+            </div>
           </div>
         </div>
 
@@ -812,7 +821,7 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
   const [err, setErr] = useState("");
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
-  const u = (k, v) => setD(p => ({ ...p, [k]: v }));
+  const [showPrivacy, setShowPrivacy] = useState(false);
 
   const validate0 = () => {
     const e = {};
@@ -908,6 +917,8 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
 ───────────────────────────────────────────── */
 function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, onSwitch }) {
   const [tab, setTab] = useState("jobs");
+  const [askingJob, setAskingJob] = useState(null);
+  const [questionText, setQuestionText] = useState("");
   const [editingProfile, setEditingProfile] = useState(false);
   const [eData, setEData] = useState({});
   const [saving, setSaving] = useState(false);
@@ -915,7 +926,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
   const eu = (k, v) => setEData(p => ({ ...p, [k]: v }));
 
   const startEdit = () => {
-    setEData({ firstName: user.first_name, lastName: user.last_name, businessName: user.business_name, city: user.city, phone: user.phone, bio: user.bio, email: user.email, newPassword: "", confirmPassword: "" });
+    setEData({ firstName: user.first_name, lastName: user.last_name, businessName: user.business_name, city: user.city, phone: user.phone, bio: user.bio, email: user.email, newPassword: "", confirmPassword: "", trades: user.trades ? JSON.parse(user.trades) : [] });
     setEditingProfile(true);
   };
 
@@ -932,6 +943,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
         first_name: eData.firstName, last_name: eData.lastName,
         business_name: eData.businessName, city: eData.city,
         phone: eData.phone, bio: eData.bio, email: eData.email,
+        trades: JSON.stringify(eData.trades || (user.trades ? JSON.parse(user.trades) : [])),
       };
       if (eData.newPassword) {
         updates.password = await hashPassword(eData.newPassword);
@@ -1079,10 +1091,13 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                             <span style={{ fontSize: 12, color: T.muted, fontWeight: 600 }}>{job.bid_count || 0} bid{job.bid_count !== 1 ? "s" : ""}</span>
                           </div>
                           {alreadyBidThis
-                            ? <div style={{ background: T.greenBg, borderRadius: 10, padding: "10px", textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}> You placed a bid on this job</div>
-                            : <Btn onClick={() => verified ? setSelectedJob(job) : null} disabled={!verified} variant={verified ? "primary" : "secondary"} T={T}>
-                              {verified ? " Place Bid" : " Verify to Bid"}
-                            </Btn>
+                            ? <div style={{ background: T.greenBg, borderRadius: 10, padding: "10px", textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}>You placed a bid on this job</div>
+                            : <div style={{ display: "flex", gap: 8 }}>
+                                <Btn onClick={() => verified ? setSelectedJob(job) : null} disabled={!verified} variant={verified ? "primary" : "secondary"} T={T} style={{ flex: 2 }}>
+                                  {verified ? "Place Bid" : "Verify to Bid"}
+                                </Btn>
+                                <button onClick={() => setAskingJob(job)} style={{ flex: 1, padding: "12px", borderRadius: 10, border: `1.5px solid ${T.border}`, background: T.surface2, color: T.text, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Ask ?</button>
+                              </div>
                           }
                         </div>
                       </div>
@@ -1178,6 +1193,25 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                         <Field label="Phone" icon="" T={T}><input style={iS(T)} value={eData.phone || ""} onChange={e => eu("phone", e.target.value)} /></Field>
                         <Field label="Email" icon="" T={T}><input style={iS(T)} type="email" value={eData.email || ""} onChange={e => eu("email", e.target.value)} /></Field>
                         <Field label="Bio" icon="" T={T}><textarea style={{ ...iS(T), minHeight: 80 }} value={eData.bio || ""} onChange={e => eu("bio", e.target.value)} /></Field>
+                        
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 10, letterSpacing: 0.4, textTransform: "uppercase" }}>Services You Offer</label>
+                          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                            {CATEGORIES.map(cat => {
+                              const currentTrades = eData.trades || (user.trades ? JSON.parse(user.trades) : []);
+                              const selected = currentTrades.includes(cat.id);
+                              return (
+                                <div key={cat.id} onClick={() => {
+                                  const current = eData.trades || (user.trades ? JSON.parse(user.trades) : []);
+                                  eu("trades", selected ? current.filter(t => t !== cat.id) : [...current, cat.id]);
+                                }} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px", borderRadius: 10, border: `1.5px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color + "15" : T.surface2, cursor: "pointer" }}>
+                                  <span style={{ fontSize: 13, fontWeight: 700, color: selected ? cat.color : T.text, flex: 1 }}>{cat.label}</span>
+                                  <span style={{ width: 20, height: 20, borderRadius: "50%", border: `2px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", flexShrink: 0 }}>{selected ? "✓" : ""}</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
                         <div style={{ borderTop: `1px solid ${T.border}`, paddingTop: 12, marginTop: 4 }}>
                           <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 10 }}>Change Password</p>
                           <Field label="New Password" icon="" T={T}><input style={iS(T)} type="password" placeholder="Leave blank to keep current" value={eData.newPassword || ""} onChange={e => eu("newPassword", e.target.value)} /></Field>
@@ -1251,6 +1285,48 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
           </>
         )}
       </div>
+
+      {/* QUESTION MODAL */}
+      {askingJob && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 200, display: "flex", alignItems: "flex-end" }} onClick={e => e.target === e.currentTarget && setAskingJob(null)}>
+          <div className="fu" style={{ background: T.card, borderRadius: "20px 20px 0 0", padding: 24, width: "100%", maxHeight: "88vh", overflowY: "auto", border: `1px solid ${T.border}` }}>
+            <div style={{ width: 36, height: 4, background: T.border, borderRadius: 2, margin: "0 auto 20px" }} />
+            <h3 style={{ fontSize: 22, fontWeight: 800, color: T.text, marginBottom: 4 }}>Ask a Question</h3>
+            <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 16 }}>{askingJob.title} · {askingJob.city}</p>
+            <div style={{ marginBottom: 14 }}>
+              <textarea
+                placeholder="Ask the homeowner anything about the job before you bid..."
+                value={questionText}
+                onChange={e => setQuestionText(e.target.value)}
+                style={{ width: "100%", minHeight: 100, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, color: T.text, outline: "none", lineHeight: 1.6 }}
+              />
+            </div>
+            <div style={{ display: "flex", gap: 10 }}>
+              <Btn variant="secondary" onClick={() => { setAskingJob(null); setQuestionText(""); }} T={T} style={{ width: 48, padding: "14px 0", flexShrink: 0 }}>←</Btn>
+              <Btn onClick={async () => {
+                if (!questionText.trim()) return;
+                await sb.insert("messages", {
+                  job_id: askingJob.id,
+                  sender_id: user.id,
+                  sender_name: user.business_name || `${user.first_name} ${user.last_name}`,
+                  sender_role: "contractor",
+                  message: questionText.trim(),
+                  read: false,
+                });
+                await sb.insert("notifications", {
+                  user_id: askingJob.homeowner_id,
+                  message: `${user.business_name || user.first_name} has a question about your job "${askingJob.title}"`,
+                  type: "question",
+                  read: false,
+                });
+                setQuestionText("");
+                setAskingJob(null);
+                alert("Question sent! The homeowner will be notified.");
+              }} T={T}>Send Question</Btn>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* BID MODAL */}
       {selectedJob && (
@@ -1384,6 +1460,7 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
         description: pData.description || "",
         city: user.city || "Marysville, OH",
         photo_url: (pData.photoUrls || [])[0] || null,
+        video_url: pData.videoUrl || null,
         timeline: pData.timeline, status: "open", bid_count: 0,
       });
       setPData({}); setPStep(0); setTab("jobs"); load();
@@ -1501,7 +1578,7 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
 
                       {/* Multiple photo upload */}
                       <div style={{ marginBottom: 16 }}>
-                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4, textTransform: "uppercase" }}>Job Photos (up to 5)</label>
+                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4, textTransform: "uppercase" }}>Job Photos (minimum 3, up to 5)</label>
                         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
                           {(pData.photoPreviews || []).map((src, i) => (
                             <div key={i} style={{ position: "relative", width: 80, height: 80, borderRadius: 10, overflow: "hidden", border: `2px solid ${T.border}` }}>
@@ -1531,7 +1608,36 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                           }
                           e.target.value = "";
                         }} />
-                        <p style={{ fontSize: 11, color: T.muted, fontWeight: 500 }}>More photos help contractors give accurate bids</p>
+                        {(pData.photoPreviews || []).length < 3 && (
+                          <p style={{ fontSize: 11, color: T.red, fontWeight: 600, marginTop: 4 }}>At least 3 photos required so pros can give accurate bids</p>
+                        )}
+                        {(pData.photoPreviews || []).length >= 3 && (
+                          <p style={{ fontSize: 11, color: T.green, fontWeight: 600, marginTop: 4 }}>Good — pros can now see your job clearly</p>
+                        )}
+                      </div>
+
+                      {/* Video upload */}
+                      <div style={{ marginBottom: 16 }}>
+                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4, textTransform: "uppercase" }}>Job Video (optional)</label>
+                        <div onClick={() => document.getElementById("jv").click()} style={{ width: "100%", padding: "14px", borderRadius: 12, background: T.surface2, border: `2px dashed ${T.border}`, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
+                          {pData.videoUrl
+                            ? <p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>Video added</p>
+                            : <>
+                                <div style={{ fontSize: 24, color: T.muted }}>+</div>
+                                <div>
+                                  <p style={{ fontSize: 13, fontWeight: 700, color: T.muted }}>Add a walkthrough video</p>
+                                  <p style={{ fontSize: 11, color: T.muted, marginTop: 2 }}>30-60 seconds showing the full job</p>
+                                </div>
+                              </>
+                          }
+                        </div>
+                        <input id="jv" type="file" accept="video/*" style={{ display: "none" }} onChange={async e => {
+                          const f = e.target.files[0];
+                          if (f) {
+                            const url = await uploadPhoto(f, "videos");
+                            if (url) up("videoUrl", url);
+                          }
+                        }} />
                       </div>
 
                       <Field label="What do you need done?" icon="" T={T}>
@@ -1547,7 +1653,7 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                         <textarea placeholder="Additional details for your service pro." value={pData.description || ""} onChange={e => up("description", e.target.value)} style={{ width: "100%", minHeight: 90, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
                       </div>
 
-                      <Btn onClick={() => pData.title && pData.category && setPStep(1)} disabled={!pData.title || !pData.category} T={T}>Continue</Btn>
+                      <Btn onClick={() => pData.title && pData.category && (pData.photoPreviews || []).length >= 3 && setPStep(1)} disabled={!pData.title || !pData.category || (pData.photoPreviews || []).length < 3} T={T}>Continue</Btn>
                     </div>
                   )}
                   {pStep === 1 && (
@@ -1706,17 +1812,20 @@ function TermsScreen({ T, dark, onToggleTheme, onBack }) {
         <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 24 }}>Last updated May 2026</p>
 
         {[
-          ["1. About HireHero", "HireHero is an online marketplace platform that connects homeowners with independent contractors. HireHero is not a contractor, does not perform any services, and is not a party to any agreement between homeowners and contractors."],
+          ["1. About HireHero", "HireHero is an online marketplace platform that connects homeowners with independent contractors. HireHero is not a contractor, does not perform any services, and is not a party to any agreement between homeowners and contractors. HireHero is currently available in Ohio only."],
           ["2. Platform Only", "HireHero provides the technology to connect two parties. We do not control, supervise, or direct the work performed by contractors. All work is performed by independent contractors who are solely responsible for the quality, safety, and completion of their services."],
-          ["3. No Liability for Work Performed", "HireHero is not liable for any damages, injuries, losses, or disputes arising from work performed by contractors found through our platform. By using HireHero, you agree that any claims related to work quality or disputes are between the homeowner and contractor only."],
-          ["4. Contractor Responsibility", "Contractors are responsible for maintaining their own licenses, insurance, and compliance with local laws. HireHero does not guarantee that any contractor is licensed, insured, or qualified. Users are encouraged to verify credentials independently."],
-          ["5. No-Show Policy", "If a contractor fails to show up for a scheduled job without prior notice, the homeowner may report the no-show through the platform. First offense will result in a warning. A second no-show offense will result in permanent removal from the platform. Contractors who repeatedly cancel or fail to communicate with homeowners are subject to removal at HireHero's discretion."],
-          ["6. Payments", "HireHero facilitates payments between parties. We are not responsible for disputes related to payment amounts. All payment disputes must be resolved between the homeowner and contractor with HireHero acting only as a mediator at our discretion."],
-          ["7. User Conduct", "Users agree not to use HireHero for any unlawful purpose, post false or misleading information, or engage in any behavior that harms other users or the platform. HireHero reserves the right to remove any user at any time for any reason."],
-          ["8. Dispute Resolution", "HireHero may at our discretion assist in mediating disputes between homeowners and contractors. Our decision in any dispute is final. HireHero is not obligated to mediate any dispute."],
-          ["9. Founding Member Pricing", "Founding member pricing is offered to early adopters at a reduced rate. This rate is locked in for as long as the account remains active and in good standing. If a founding member cancels their subscription the founding member rate is forfeited and cannot be reinstated. Future pricing for new members may differ."],
-          ["10. Changes to Terms", "HireHero reserves the right to update these terms at any time. Continued use of the platform after changes constitutes acceptance of the new terms."],
-          ["11. Contact", "For questions about these terms contact kyle@usehirehero.com"],
+          ["3. No Liability for Work Performed", "HireHero is not liable for any damages, injuries, losses, or disputes arising from work performed by contractors found through our platform. By using HireHero, you agree that any claims related to work quality or disputes are between the homeowner and contractor only. HireHero's total liability to any user for any claim shall not exceed the total fees paid by that user to HireHero in the three months preceding the claim."],
+          ["4. Background Checks", "HireHero does not perform background checks, criminal history searches, or credential verification on contractors beyond what is voluntarily submitted. HireHero does not guarantee that any contractor is licensed, insured, bonded, or qualified. Users are strongly encouraged to verify contractor credentials independently before hiring."],
+          ["5. Contractor Responsibility", "Contractors are responsible for maintaining their own licenses, insurance, and compliance with local laws. Contractors agree to provide services in a professional and workmanlike manner."],
+          ["6. Payment Cap", "The contractor's final charge cannot exceed the original accepted bid amount without explicit approval from the homeowner through the app. Any request for additional payment beyond the original bid must be submitted through HireHero and approved by the homeowner before additional work is performed or additional charges are collected. HireHero is not responsible for any unauthorized charges made outside the platform."],
+          ["7. No-Show Policy", "If a contractor fails to show up for a scheduled job without prior notice the homeowner may report the no-show through the platform. First offense will result in a warning. A second no-show offense will result in permanent removal from the platform. Contractors who repeatedly cancel or fail to communicate with homeowners are subject to removal at HireHero's discretion."],
+          ["8. Payments", "HireHero facilitates payments between parties through third party payment processors. We are not responsible for disputes related to payment amounts. All payment disputes must be resolved between the homeowner and contractor with HireHero acting only as a mediator at our discretion."],
+          ["9. User Conduct", "Users agree not to use HireHero for any unlawful purpose, post false or misleading information, solicit payments outside the platform to avoid fees, or engage in any behavior that harms other users or the platform. HireHero reserves the right to remove any user at any time for any reason."],
+          ["10. Dispute Resolution", "HireHero may at our discretion assist in mediating disputes between homeowners and contractors. Our decision in any dispute is final. HireHero is not obligated to mediate any dispute. Users agree to attempt to resolve disputes directly before involving HireHero."],
+          ["11. Founding Member Pricing", "Founding member pricing is offered to early adopters at a reduced rate. This rate is locked in for as long as the account remains active and in good standing. If a founding member cancels their subscription the founding member rate is forfeited and cannot be reinstated. Future pricing for new members may differ."],
+          ["12. Indemnification", "You agree to indemnify and hold harmless HireHero, its owners, employees, and agents from any claims, damages, losses, or expenses including legal fees arising from your use of the platform, your violation of these terms, or your interactions with other users."],
+          ["13. Changes to Terms", "HireHero reserves the right to update these terms at any time. Continued use of the platform after changes constitutes acceptance of the new terms."],
+          ["14. Contact", "For questions about these terms contact kyle@usehirehero.com"],
         ].map(([title, body]) => (
           <div key={title} style={{ marginBottom: 20 }}>
             <p style={{ fontSize: 14, fontWeight: 800, color: T.text, marginBottom: 6 }}>{title}</p>
@@ -1796,6 +1905,34 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
       <div style={{ padding: "20px 16px" }}>
         <p style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Admin Panel</p>
         <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 14 }}>Manage your platform</p>
+
+        {/* Stats Dashboard */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
+          <div style={{ background: T.card, borderRadius: 12, padding: "14px 16px", border: `1px solid ${T.border}` }}>
+            <p style={{ fontSize: 24, fontWeight: 800, color: T.accent }}>{contractors.length}</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>Total Service Pros</p>
+          </div>
+          <div style={{ background: T.card, borderRadius: 12, padding: "14px 16px", border: `1px solid ${T.border}` }}>
+            <p style={{ fontSize: 24, fontWeight: 800, color: T.green }}>{jobs.length}</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>Total Jobs</p>
+          </div>
+        </div>
+
+        {/* Pros by category */}
+        <div style={{ background: T.card, borderRadius: 12, padding: "14px 16px", border: `1px solid ${T.border}`, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, fontWeight: 800, color: T.text, marginBottom: 12 }}>Service Pros by Category</p>
+          {CATEGORIES.map(cat => {
+            const count = contractors.filter(c => {
+              try { return (JSON.parse(c.trades || "[]")).includes(cat.id); } catch { return false; }
+            }).length;
+            return (
+              <div key={cat.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderBottom: `1px solid ${T.border}` }}>
+                <p style={{ fontSize: 13, fontWeight: 600, color: T.text }}>{cat.label}</p>
+                <span style={{ background: count > 0 ? cat.color + "20" : T.surface2, color: count > 0 ? cat.color : T.muted, borderRadius: 6, padding: "2px 10px", fontSize: 12, fontWeight: 700 }}>{count} pro{count !== 1 ? "s" : ""}</span>
+              </div>
+            );
+          })}
+        </div>
 
         {/* Admin Tabs */}
         <div style={{ display: "flex", background: T.surface, borderRadius: 12, padding: 4, border: `1px solid ${T.border}`, marginBottom: 16 }}>
