@@ -444,7 +444,7 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.75) 100%)" }} />
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
                 <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Homeowner</p>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Post a job, get bids, pay safely</p>
+                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Post a job, get bids, hire a local pro</p>
               </div>
             </div>
           </button>
@@ -707,7 +707,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
       <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 4 }}>Get Verified</h2>
       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 16 }}>Verified pros get the most jobs and appear first.</p>
 
-      <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", marginBottom: 18 }}>
+      <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", marginBottom: 18, minHeight: 84, background: T.accentGlow }}>
         
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: "0 20px", gap: 14 }}>
           <div style={{ fontSize: 32 }}></div>
@@ -722,8 +722,6 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
         <p style={{ fontSize: 13, fontWeight: 700, color: T.text, marginBottom: 14 }}> What to send us:</p>
         {[
           ["", "Insurance Certificate (COI)", "Photo of your general liability insurance"],
-          ["🪪", "Government ID", "Photo of your driver's license or state ID"],
-          ["", "License (if applicable)", "Ohio license if your work requires it"],
         ].map(([ic, title, desc]) => (
           <div key={title} style={{ display: "flex", gap: 12, marginBottom: 12, alignItems: "flex-start" }}>
             <div style={{ width: 32, height: 32, borderRadius: 8, background: T.accentGlow, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>{ic}</div>
@@ -752,7 +750,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
       <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 10 }}>
         <input type="checkbox" id="contractor-terms" checked={termsAgreed} onChange={e => setTermsAgreed(e.target.checked)} style={{ marginTop: 2, cursor: "pointer", width: 16, height: 16, flexShrink: 0 }} />
         <label htmlFor="contractor-terms" style={{ fontSize: 12, color: T.muted, fontWeight: 500, lineHeight: 1.6, cursor: "pointer" }}>
-          I agree to the <span onClick={() => setShowTerms(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Terms of Service</span> and <span onClick={() => setShowPrivacy(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Privacy Policy</span>. I am 18 or older.
+          I agree to the <span onClick={() => setShowTerms(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Terms of Service</span> and <span onClick={() => setShowPrivacy(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Privacy Policy</span>. I am 18 or older. I am responsible for any licenses my type of work requires.
         </label>
       </div>
       <div style={{ display: "flex", gap: 10 }}>
@@ -792,7 +790,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
         <div style={{ width: "100%", maxWidth: 440, padding: "0 16px" }}>
           <div style={{ marginBottom: 20 }}><ProgressBar step={step} steps={C_STEPS} T={T} /></div>
           <Card T={T}>{screens[step]}</Card>
-          <p style={{ textAlign: "center", fontSize: 11, color: T.muted, fontWeight: 600, marginTop: 14 }}>Encrypted & secure · usehirehero.com</p>
+          <p style={{ textAlign: "center", fontSize: 11, color: T.muted, fontWeight: 600, marginTop: 14 }}>usehirehero.com</p>
         </div>
       </div>
     </div>
@@ -811,6 +809,7 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
+  const u = (k, v) => setD(p => ({ ...p, [k]: v }));
 
   const validate0 = () => {
     const e = {};
@@ -825,7 +824,7 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
   const save = async () => {
     setLoading(true); setErr("");
     try {
-      const exists = await sb.select("users", `?email=eq.${encodeURIComponent(d.email)}&role=eq.contractor`);
+      const exists = await sb.select("users", `?email=eq.${encodeURIComponent(d.email)}&role=eq.homeowner`);
       if (exists.length) { setErr("An account with this email already exists."); setLoading(false); return; }
       const hashed = await hashPassword(d.password);
       const rows = await sb.insert("users", {
@@ -894,7 +893,7 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
         <div style={{ width: "100%", maxWidth: 440, padding: "0 16px" }}>
           <div style={{ marginBottom: 20 }}><ProgressBar step={step} steps={H_STEPS} T={T} /></div>
           <Card T={T}>{screens[step]}</Card>
-          <p style={{ textAlign: "center", fontSize: 11, color: T.muted, fontWeight: 600, marginTop: 14 }}>Encrypted & secure · usehirehero.com</p>
+          <p style={{ textAlign: "center", fontSize: 11, color: T.muted, fontWeight: 600, marginTop: 14 }}>usehirehero.com</p>
         </div>
       </div>
     </div>
@@ -954,8 +953,8 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
 
   const verified = user.verified === true || user.verified === "true";
 
-  const load = async () => {
-    setLoading(true);
+  const load = async (silent) => {
+    if (!silent) setLoading(true);
     try {
       const [j, b, n, freshUser] = await Promise.all([
         sb.select("jobs", "?status=eq.open&order=created_at.desc"),
@@ -974,7 +973,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
   useEffect(() => { load(); }, [tab]);
 
   useEffect(() => {
-    const interval = setInterval(() => load(), 30000);
+    const interval = setInterval(() => load(true), 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -1006,10 +1005,10 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
 
   return (
     <div style={{ background: T.bg, minHeight: "100vh", paddingBottom: 80 }}>
-      <Topbar T={T} user={user} onLogout={onLogout} dark={dark} onToggleTheme={onToggleTheme} onHome={onHome} onSwitch={onSwitch} notifications={notifications} onNotifClick={async () => { await Promise.all(notifications.filter(n => !n.read).map(n => sb.update("notifications", { read: true }, `?id=eq.${n.id}`))); load(); }} />
+      <Topbar T={T} user={user} onLogout={onLogout} dark={dark} onToggleTheme={onToggleTheme} onHome={onHome} onSwitch={onSwitch} notifications={notifications} onNotifClick={async () => { await Promise.all(notifications.filter(n => !n.read).map(n => sb.update("notifications", { read: true }, `?id=eq.${n.id}`))); load(true); }} />
 
       {/* Hero header */}
-      <div style={{ position: "relative", margin: "16px 16px 0", borderRadius: 18, overflow: "hidden" }}>
+      <div style={{ position: "relative", margin: "16px 16px 0", borderRadius: 18, overflow: "hidden", minHeight: 230, background: T.surface2 }}>
         
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg,${T.accent}cc,${T.blueDeep || "#0d2a6e"}cc)`, opacity: 0.7 }} />
         <div style={{ position: "absolute", inset: 0, padding: "20px 20px" }}>
@@ -1044,7 +1043,8 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
           <span style={{ fontSize: 18 }}></span>
           <div>
             <p style={{ fontSize: 13, fontWeight: 700, color: T.gold }}>Verification in progress</p>
-            <p style={{ fontSize: 11, fontWeight: 500, color: T.muted }}>Tap below to send your docs · Approved in 1–2 days</p>
+            <p style={{ fontSize: 11, fontWeight: 500, color: T.muted }}>Email your insurance certificate · Approved in 1–2 days</p>
+            <a href={`mailto:kyle@usehirehero.com?subject=HireHero Verification - ${user.first_name} ${user.last_name}`} style={{ display: "inline-block", marginTop: 8, background: T.gold, color: "#000", borderRadius: 8, padding: "8px 14px", fontSize: 12, fontWeight: 800, textDecoration: "none" }}>Send Insurance Certificate</a>
           </div>
         </div>
       )}
@@ -1126,7 +1126,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                           </a>
                           {!bid.job_completed && (
                             <button onClick={async () => {
-                              if (!window.confirm("Mark this job as complete? The homeowner will have 72 hours to approve or dispute.")) return;
+                              if (!window.confirm("Mark this job as complete? The homeowner will be asked to approve or dispute.")) return;
                               await sb.update("jobs", { status: "pending_approval", completed_at: new Date().toISOString() }, `?id=eq.${bid.job_id}`);
                               await sb.update("bids", { job_completed: true }, `?id=eq.${bid.id}`);
                               await sb.insert("notifications", {
@@ -1142,7 +1142,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                           {bid.job_completed && (
                             <div style={{ marginTop: 10, background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 10, padding: "10px 14px", textAlign: "center" }}>
                               <p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>Job marked complete. Waiting for homeowner approval.</p>
-                              <p style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 4 }}>Payment releases automatically in 72 hours if no dispute is filed.</p>
+                              <p style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 4 }}>The homeowner will approve the job or open a dispute.</p>
                             </div>
                           )}
                         </div>
@@ -1304,7 +1304,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                 });
                 await sb.insert("notifications", {
                   user_id: askingJob.homeowner_id,
-                  message: `${user.business_name || user.first_name} has a question about your job "${askingJob.title}"`,
+                  message: `${user.business_name || user.first_name} asked about "${askingJob.title}": "${questionText.trim()}"`,
                   type: "question",
                   read: false,
                 });
@@ -1326,6 +1326,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 16 }}>{selectedJob.title} · {selectedJob.city}</p>
             
             <div style={{ background: T.accentGlow, borderRadius: 10, padding: "10px 14px", marginBottom: 14 }}>
+              <p style={{ fontSize: 12, fontWeight: 600, color: T.accent, lineHeight: 1.5 }}>Your bid is an estimate. The final price can only change if the homeowner approves it in the app.</p>
             </div>
             <Field label="Your Bid Amount ($)" icon="" T={T}><input style={iS(T)} type="number" placeholder="e.g. 150" value={bidAmount} onChange={e => setBidAmount(e.target.value)} /></Field>
             <div style={{ marginBottom: 14 }}>
@@ -1384,8 +1385,8 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
   const [posting, setPosting] = useState(false);
   const up = (k, v) => setPData(p => ({ ...p, [k]: v }));
 
-  const load = async () => {
-    setLoading(true);
+  const load = async (silent) => {
+    if (!silent) setLoading(true);
     try {
       const [j, n] = await Promise.all([
         sb.select("jobs", `?homeowner_id=eq.${user.id}&order=created_at.desc`),
@@ -1397,6 +1398,11 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
   };
 
   useEffect(() => { load(); }, [tab]);
+
+  useEffect(() => {
+    const interval = setInterval(() => load(true), 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const viewBids = async (job) => {
     setSelectedJob(job);
@@ -1463,10 +1469,10 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
 
   return (
     <div style={{ background: T.bg, minHeight: "100vh", paddingBottom: 80 }}>
-      <Topbar T={T} user={user} onLogout={onLogout} dark={dark} onToggleTheme={onToggleTheme} onHome={onHome} onSwitch={onSwitch} />
+      <Topbar T={T} user={user} onLogout={onLogout} dark={dark} onToggleTheme={onToggleTheme} onHome={onHome} onSwitch={onSwitch} notifications={notifications} onNotifClick={async () => { await Promise.all(notifications.filter(n => !n.read).map(n => sb.update("notifications", { read: true }, `?id=eq.${n.id}`))); load(true); }} />
 
       {/* Hero header */}
-      <div style={{ position: "relative", margin: "16px 16px 0", borderRadius: 18, overflow: "hidden" }}>
+      <div style={{ position: "relative", margin: "16px 16px 0", borderRadius: 18, overflow: "hidden", minHeight: 190, background: T.surface2 }}>
         
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,rgba(5,150,105,0.8),rgba(6,95,70,0.8))" }} />
         <div style={{ position: "absolute", inset: 0, padding: "20px 20px" }}>
@@ -1529,15 +1535,17 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                         {job.status === "pending_approval" && (
                           <div style={{ background: T.surface2, border: `1px solid ${T.gold}40`, borderRadius: 12, padding: "14px 16px" }}>
                             <p style={{ fontSize: 14, fontWeight: 800, color: T.gold, marginBottom: 6 }}>Job Marked Complete</p>
-                            <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 14, lineHeight: 1.6 }}>Your contractor has marked this job as complete. Please approve if you are satisfied or open a dispute if there is an issue. Payment releases automatically in 72 hours.</p>
+                            <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 14, lineHeight: 1.6 }}>Your contractor has marked this job as complete. Please approve if you are satisfied or open a dispute if there is an issue.</p>
                             <div style={{ display: "flex", gap: 8 }}>
                               <button onClick={async () => {
                                 await sb.update("jobs", { status: "complete" }, `?id=eq.${job.id}`);
                                 setMyJobs(prev => prev.map(j => j.id === job.id ? { ...j, status: "complete" } : j));
+                                if (job.accepted_contractor_id) await sb.insert("notifications", { user_id: job.accepted_contractor_id, message: `The homeowner approved "${job.title}". Nice work!`, type: "approved", read: false });
                               }} style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: T.green, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Approve</button>
                               <button onClick={async () => {
                                 await sb.update("jobs", { status: "disputed" }, `?id=eq.${job.id}`);
                                 setMyJobs(prev => prev.map(j => j.id === job.id ? { ...j, status: "disputed" } : j));
+                                if (job.accepted_contractor_id) await sb.insert("notifications", { user_id: job.accepted_contractor_id, message: `The homeowner opened a dispute on "${job.title}". HireHero will contact you.`, type: "disputed", read: false });
                                 alert("Dispute opened. Kyle from HireHero will review and contact both parties within 24 hours.");
                               }} style={{ flex: 1, padding: "12px", borderRadius: 10, border: `1px solid ${T.red}`, background: T.redBg, color: T.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Dispute</button>
                             </div>
@@ -1548,7 +1556,7 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                             <p style={{ fontSize: 13, fontWeight: 700, color: T.red }}>Dispute opened. HireHero will review within 24 hours.</p>
                           </div>
                         )}
-                        {job.status === "complete" && <div style={{ background: T.greenBg, borderRadius: 10, padding: 10, textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}> Job complete — payment released</div>}
+                        {job.status === "complete" && <div style={{ background: T.greenBg, borderRadius: 10, padding: 10, textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}> Job complete</div>}
                         {job.status === "open" && <button onClick={async () => { if (window.confirm("Delete this job?")) { await sb.delete("bids", `?job_id=eq.${job.id}`); await sb.delete("jobs", `?id=eq.${job.id}`); setMyJobs(prev => prev.filter(j => j.id !== job.id)); } }} style={{ width: "100%", marginTop: 8, padding: "10px", borderRadius: 10, border: `1px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Delete Job</button>}
                       </div>
                     </div>
