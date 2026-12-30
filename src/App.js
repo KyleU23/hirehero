@@ -279,7 +279,7 @@ function LandingHero({ T, onSelect }) {
         <img key={k} src={sl.src} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: k === i ? 1 : 0, transition: "opacity 1.2s ease" }} />
       ))}
       <div style={{ position: "absolute", inset: 0, background: "rgba(21,24,27,0.62)" }} />
-      <div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "80px 24px 28px" }}>
+      <div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "80px 24px 90px" }}>
         <h1 style={{ fontSize: "clamp(36px,9vw,56px)", fontWeight: 700, color: "#fff", lineHeight: 1.05, marginBottom: 14 }}>
           Get it fixed by a local pro.
         </h1>
@@ -294,14 +294,12 @@ function LandingHero({ T, onSelect }) {
             I'm a pro looking for jobs
           </button>
         </div>
-        <p style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.85)", marginTop: 14, maxWidth: 480 }}>
-          Pros show proof of insurance. Your phone number stays private until you accept a bid.
-        </p>
-        <p style={{ fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.85)", marginTop: 28 }}>
-          Handyman, power washing, painting, junk removal. Now open in Marysville, OH.
-        </p>
       </div>
-      <div style={{ position: "absolute", right: 16, bottom: 14, background: "rgba(21,24,27,0.75)", borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 600, color: "#fff" }}>{HERO_SLIDES[i].label}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, display: "flex", borderTop: "1px solid rgba(255,255,255,0.25)", background: "rgba(21,24,27,0.6)" }}>
+        {CATEGORIES.map((c, k) => (
+          <div key={c.id} style={{ flex: 1, padding: "14px 4px", textAlign: "center", fontSize: 13, fontWeight: 600, color: "#fff", borderLeft: k ? "1px solid rgba(255,255,255,0.25)" : "none" }}>{c.label}</div>
+        ))}
+      </div>
     </div>
   );
 }
