@@ -1812,7 +1812,7 @@ function TermsScreen({ T, dark, onToggleTheme, onBack }) {
     </div>
   );
 }
-const ADMIN_PIN = "1234";
+const ADMIN_PIN = "1289";
 
 function AdminScreen({ T, dark, onToggleTheme, onBack }) {
   const [pin, setPin] = useState("");
