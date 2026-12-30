@@ -281,10 +281,10 @@ function LandingHero({ T, onSelect }) {
       <div style={{ position: "absolute", inset: 0, background: "rgba(21,24,27,0.62)" }} />
       <div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "80px 24px 90px" }}>
         <h1 style={{ fontSize: "clamp(36px,9vw,56px)", fontWeight: 700, color: "#fff", lineHeight: 1.05, marginBottom: 14 }}>
-          Get it fixed by a local pro.
+          Post your job. Local pros send you bids.
         </h1>
         <p style={{ fontSize: 16, fontWeight: 500, color: "rgba(255,255,255,0.88)", lineHeight: 1.5, maxWidth: 420, marginBottom: 24 }}>
-          Post your job with photos. Local pros send you their price. You pick who to hire.
+          Snap a few photos, set your timeline, and let local pros compete for the work. You pick the bid you like.
         </p>
         <div style={{ background: "#fff", borderRadius: 14, padding: 14, display: "flex", flexDirection: "column", gap: 10, maxWidth: 480 }}>
           <button onClick={() => onSelect("homeowner", "signup")} style={{ width: "100%", padding: "16px", borderRadius: 10, border: "none", background: T.accent, color: "#17120e", fontSize: 16, fontWeight: 700, cursor: "pointer" }}>
