@@ -73,23 +73,23 @@ const LIGHT = {
 };
 
 const CATEGORIES = [
-  { id: "handyman", label: "Handyman", color: "#3b82f6" },
-  { id: "power_washing", label: "Power Washing", color: "#06b6d4" },
-  { id: "painting", label: "Painting", color: "#f59e0b" },
-  { id: "junk_removal", label: "Junk Removal", color: "#ef4444" },
+  { id: "handyman", label: "Handyman", color: "#6fa8dc" },
+  { id: "power_washing", label: "Power Washing", color: "#5bb5a6" },
+  { id: "painting", label: "Painting", color: "#d9a441" },
+  { id: "junk_removal", label: "Junk Removal", color: "#c9786b" },
 ];
 
 const DARK = {
-  bg: "#0d1117", surface: "#161b22", surface2: "#1c2333",
-  border: "#30363d", text: "#e6edf3", muted: "#8b949e",
-  accent: "#58a6ff", accentLight: "#79c0ff", accentGlow: "rgba(88,166,255,0.15)",
-  gold: "#f0b429", goldLight: "#fbbf24", goldGlow: "rgba(240,180,41,0.15)",
-  green: "#3fb950", greenBg: "rgba(63,185,80,0.1)", greenBorder: "#3fb95060",
-  red: "#f85149", redBg: "rgba(248,81,73,0.1)",
-  card: "#161b22", cardBorder: "#30363d",
-  topbar: "rgba(13,17,23,0.95)",
-  shadow: "0 4px 24px rgba(0,0,0,0.4)",
-  shadowLg: "0 12px 40px rgba(0,0,0,0.5)",
+  bg: "#15181b", surface: "#1d2125", surface2: "#252a2f",
+  border: "#323840", text: "#eceae4", muted: "#9aa1a9",
+  accent: "#e8793a", accentLight: "#f08f55", accentGlow: "rgba(232,121,58,0.14)",
+  gold: "#d9a441", goldLight: "#e6b85c", goldGlow: "rgba(217,164,65,0.14)",
+  green: "#4ca36b", greenBg: "rgba(76,163,107,0.12)", greenBorder: "#4ca36b66",
+  red: "#e5584f", redBg: "rgba(229,88,79,0.12)",
+  card: "#1d2125", cardBorder: "#323840",
+  topbar: "#15181bf2",
+  shadow: "none",
+  shadowLg: "0 8px 24px rgba(0,0,0,0.45)",
 };
 
 /* ─────────────────────────────────────────────
@@ -137,19 +137,22 @@ const UNSPLASH = {
 };
 
 const css = `
-  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent;transition:background 0.3s;}
-  input,textarea,select,button{font-family:'Plus Jakarta Sans',sans-serif;}
+  body{font-family:'Public Sans',sans-serif;-webkit-tap-highlight-color:transparent;}
+  h1,h2,h3{font-family:'Barlow Semi Condensed','Public Sans',sans-serif;font-weight:700;}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #e8793a;outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  input,textarea,select,button{font-family:'Public Sans',sans-serif;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes pop{0%{transform:scale(0.88);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
   @keyframes shimmer{0%{opacity:0.5}50%{opacity:1}100%{opacity:0.5}}
   @keyframes slide{from{transform:translateX(-8px);opacity:0}to{transform:translateX(0);opacity:1}}
-  .fu{animation:fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards;}
+  .fu{animation:fadeIn 0.2s ease forwards;}
   .fi{animation:fadeIn 0.3s ease forwards;}
-  .pop{animation:pop 0.5s cubic-bezier(0.16,1,0.3,1) forwards;}
+  .pop{animation:fadeIn 0.25s ease forwards;}
   .spin{display:inline-block;animation:spin 0.9s linear infinite;}
   .slide{animation:slide 0.3s ease forwards;}
   textarea{resize:vertical;}
@@ -184,8 +187,8 @@ function timeAgo(ts) {
 function Logo({ T, size = 22 }) {
   return (
     <span style={{
-      fontFamily: "'Syne',sans-serif", fontSize: size + 4,
-      fontWeight: 800, color: T.text, letterSpacing: -0.5
+      fontFamily: "'Barlow Semi Condensed','Public Sans',sans-serif", fontSize: size + 4,
+      fontWeight: 700, color: T.text, letterSpacing: 0
     }}>Hire<span style={{ color: T.accent }}>Hero</span></span>
   );
 }
@@ -193,7 +196,7 @@ function Logo({ T, size = 22 }) {
 function ThemeToggle({ dark, onToggle, T }) { return null; } function ThemeToggleDEAD({ dark, onToggle, T }) {
   return (
     <button onClick={onToggle} style={{
-      width: 52, height: 28, borderRadius: 14,
+      width: 52, height: 28, borderRadius: 8,
       background: dark ? T.accent : T.border,
       border: "none", cursor: "pointer",
       position: "relative", transition: "background 0.3s",
@@ -215,7 +218,7 @@ function Topbar({ T, user, onLogout, dark, onToggleTheme, onBack, onHome, onSwit
   const [showNotifs, setShowNotifs] = useState(false);
 
   return (
-    <div style={{ position: "sticky", top: 0, zIndex: 100, background: T.topbar, backdropFilter: "blur(16px)", borderBottom: `1px solid ${T.border}`, padding: "12px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", boxShadow: T.shadow }}>
+    <div style={{ position: "sticky", top: 0, zIndex: 100, background: T.topbar, borderBottom: `1px solid ${T.border}`, padding: "12px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", }}>
       {onBack
         ? <button onClick={onBack} style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none", cursor: "pointer", fontSize: 14, fontWeight: 700, color: T.accent, padding: "4px 0", minHeight: 44, minWidth: 44 }}>← Back</button>
         : <Logo T={T} size={18} />
@@ -224,14 +227,14 @@ function Topbar({ T, user, onLogout, dark, onToggleTheme, onBack, onHome, onSwit
         <ThemeToggle dark={dark} onToggle={onToggleTheme} T={T} />
         {notifications && (
           <div style={{ position: "relative" }}>
-            <button onClick={() => { setShowNotifs(p => !p); if (onNotifClick) onNotifClick(); }} style={{ minWidth: 40, minHeight: 40, borderRadius: 8, background: T.surface2, border: `1.5px solid ${T.border}`, cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
-              {unread > 0 && <span style={{ position: "absolute", top: -4, right: -4, width: 18, height: 18, borderRadius: "50%", background: T.red, color: "#fff", fontSize: 10, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{unread}</span>}
-              {unread > 0 ? "🔔" : "🔕"}
+            <button onClick={() => { setShowNotifs(p => !p); if (onNotifClick) onNotifClick(); }} style={{ minWidth: 40, minHeight: 40, borderRadius: 8, background: T.surface2, border: `1px solid ${T.border}`, cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+              {unread > 0 && <span style={{ position: "absolute", top: -4, right: -4, width: 18, height: 18, borderRadius: "50%", background: T.red, color: "#fff", fontSize: 10, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{unread}</span>}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={T.text} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
             </button>
             {showNotifs && (
-              <div style={{ position: "absolute", right: 0, top: 48, width: 300, background: T.card, borderRadius: 14, border: `1px solid ${T.border}`, boxShadow: T.shadowLg, zIndex: 200, maxHeight: 400, overflowY: "auto" }}>
+              <div style={{ position: "absolute", right: 0, top: 48, width: 300, background: T.card, borderRadius: 8, border: `1px solid ${T.border}`, zIndex: 200, maxHeight: 400, overflowY: "auto" }}>
                 <div style={{ padding: "12px 16px", borderBottom: `1px solid ${T.border}` }}>
-                  <p style={{ fontSize: 14, fontWeight: 800, color: T.text }}>Notifications</p>
+                  <p style={{ fontSize: 14, fontWeight: 700, color: T.text }}>Notifications</p>
                 </div>
                 {(notifications || []).length === 0
                   ? <div style={{ padding: "20px 16px", textAlign: "center" }}><p style={{ fontSize: 13, color: T.muted }}>No notifications yet</p></div>
@@ -247,10 +250,10 @@ function Topbar({ T, user, onLogout, dark, onToggleTheme, onBack, onHome, onSwit
           </div>
         )}
         {onHome && (
-          <button onTouchEnd={(e) => { e.preventDefault(); onHome(); }} onClick={onHome} style={{ minWidth: 44, minHeight: 44, borderRadius: 8, background: T.surface2, border: `1.5px solid ${T.border}`, cursor: "pointer", fontSize: 12, fontWeight: 700, color: T.text, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", WebkitTapHighlightColor: "transparent" }}>Home</button>
+          <button onTouchEnd={(e) => { e.preventDefault(); onHome(); }} onClick={onHome} style={{ minWidth: 44, minHeight: 44, borderRadius: 8, background: T.surface2, border: `1px solid ${T.border}`, cursor: "pointer", fontSize: 12, fontWeight: 700, color: T.text, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", WebkitTapHighlightColor: "transparent" }}>Home</button>
         )}
         {onLogout && (
-          <button onClick={onLogout} style={{ background: "none", border: `1.5px solid ${T.border}`, borderRadius: 8, padding: "6px 14px", fontSize: 12, fontWeight: 700, color: T.muted, cursor: "pointer", transition: "all 0.2s" }}>Sign Out</button>
+          <button onClick={onLogout} style={{ background: "none", border: `1px solid ${T.border}`, borderRadius: 8, padding: "6px 14px", fontSize: 12, fontWeight: 700, color: T.muted, cursor: "pointer", transition: "all 0.2s" }}>Sign Out</button>
         )}
       </div>
     </div>
@@ -259,17 +262,17 @@ function Topbar({ T, user, onLogout, dark, onToggleTheme, onBack, onHome, onSwit
 
 function Btn({ children, onClick, variant = "primary", disabled, T, style: sx = {} }) {
   const base = {
-    width: "100%", padding: "14px 20px", borderRadius: 12,
-    fontSize: 14, fontWeight: 700, cursor: disabled ? "not-allowed" : "pointer",
+    width: "100%", padding: "14px 20px", borderRadius: 8,
+    fontSize: 15, fontWeight: 600, cursor: disabled ? "not-allowed" : "pointer",
     border: "none", transition: "all 0.2s", opacity: disabled ? 0.5 : 1,
-    letterSpacing: 0.2, ...sx
+    letterSpacing: 0, ...sx
   };
   const v = {
-    primary: { background: `linear-gradient(135deg,${T.accent},${T.accentLight})`, color: "#fff", boxShadow: `0 4px 16px ${T.accentGlow}` },
-    secondary: { background: T.surface2, color: T.text, border: `1.5px solid ${T.border}` },
-    green: { background: `linear-gradient(135deg,${T.green},#10b981)`, color: "#fff", boxShadow: `0 4px 16px rgba(5,150,105,0.25)` },
-    gold: { background: `linear-gradient(135deg,${T.gold},${T.goldLight})`, color: "#fff", boxShadow: `0 4px 16px ${T.goldGlow}` },
-    ghost: { background: "transparent", color: T.accent, border: `1.5px solid ${T.accent}` },
+    primary: { background: T.accent, color: "#17120e" },
+    secondary: { background: T.surface2, color: T.text, border: `1px solid ${T.border}` },
+    green: { background: T.green, color: "#0f1a13" },
+    gold: { background: T.gold, color: "#1a1408" },
+    ghost: { background: "transparent", color: T.accent, border: `1px solid ${T.accent}` },
   };
   return <button onClick={onClick} disabled={disabled} style={{ ...base, ...v[variant] }}>{children}</button>;
 }
@@ -277,11 +280,11 @@ function Btn({ children, onClick, variant = "primary", disabled, T, style: sx = 
 function Field({ label, icon, error, hint, T, children }) {
   return (
     <div style={{ marginBottom: 14 }}>
-      {label && <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4, textTransform: "uppercase" }}>{label}</label>}
+      {label && <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0 }}>{label}</label>}
       <div style={{
         display: "flex", alignItems: "center", gap: 10,
-        background: T.surface2, border: `1.5px solid ${error ? T.red : T.border}`,
-        borderRadius: 10, padding: "0 14px", transition: "border-color 0.2s",
+        background: T.surface2, border: `1px solid ${error ? T.red : T.border}`,
+        borderRadius: 6, padding: "0 14px", transition: "border-color 0.2s",
       }}>
         {icon && <span style={{ fontSize: 16, opacity: 0.5, flexShrink: 0 }}>{icon}</span>}
         {children}
@@ -299,8 +302,7 @@ function iS(T) {
 function Card({ children, T, style: sx = {}, className = "fu" }) {
   return (
     <div className={className} style={{
-      background: T.card, borderRadius: 16, padding: 22,
-      boxShadow: T.shadow, border: `1px solid ${T.cardBorder}`, ...sx
+      background: T.card, borderRadius: 8, padding: 20, border: `1px solid ${T.cardBorder}`, ...sx
     }}>
       {children}
     </div>
@@ -313,8 +315,8 @@ function Badge({ children, color, T }) {
       display: "inline-flex", alignItems: "center", gap: 4,
       background: color + "20", color,
       border: `1px solid ${color}40`,
-      borderRadius: 6, padding: "3px 10px",
-      fontSize: 11, fontWeight: 700, letterSpacing: 0.3,
+      borderRadius: 4, padding: "2px 8px",
+      fontSize: 12, fontWeight: 600, letterSpacing: 0,
     }}>{children}</span>
   );
 }
@@ -329,19 +331,19 @@ function ProgressBar({ step, steps, T }) {
               width: 28, height: 28, borderRadius: "50%",
               background: i < step ? T.green : i === step ? T.accent : T.surface2,
               border: `2px solid ${i < step ? T.green : i === step ? T.accent : T.border}`,
-              color: i <= step ? "#fff" : T.muted,
+              color: i <= step ? "#17120e" : T.muted,
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 11, fontWeight: 800, transition: "all 0.3s",
-              boxShadow: i === step ? `0 0 0 4px ${T.accentGlow}` : "none",
+              fontSize: 11, fontWeight: 700, transition: "all 0.3s",
+              
             }}>
               {i < step ? "" : i + 1}
             </div>
-            <span style={{ fontSize: 9, fontWeight: 700, color: i === step ? T.accent : T.muted, marginTop: 4, letterSpacing: 0.5, textTransform: "uppercase" }}>{s}</span>
+            <span style={{ fontSize: 9, fontWeight: 700, color: i === step ? T.accent : T.muted, marginTop: 4, letterSpacing: 0 }}>{s}</span>
           </div>
         ))}
       </div>
       <div style={{ height: 2, background: T.border, borderRadius: 2, overflow: "hidden" }}>
-        <div style={{ height: "100%", borderRadius: 2, background: `linear-gradient(90deg,${T.accent},${T.gold})`, width: `${(step / (steps.length - 1)) * 100}%`, transition: "width 0.4s ease" }} />
+        <div style={{ height: "100%", borderRadius: 2, background: T.accent, width: `${(step / (steps.length - 1)) * 100}%`, transition: "width 0.4s ease" }} />
       </div>
     </div>
   );
@@ -360,7 +362,7 @@ function EmptyState({ icon, title, sub, action, T }) {
   return (
     <div style={{ textAlign: "center", padding: "48px 20px" }}>
       <div style={{ fontSize: 52, marginBottom: 14 }}>{icon}</div>
-      <p style={{ fontSize: 20, fontWeight: 800, color: T.text, marginBottom: 8 }}>{title}</p>
+      <p style={{ fontSize: 20, fontWeight: 700, color: T.text, marginBottom: 8 }}>{title}</p>
       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: action ? 24 : 0, lineHeight: 1.6 }}>{sub}</p>
       {action}
     </div>
@@ -370,12 +372,12 @@ function EmptyState({ icon, title, sub, action, T }) {
 function StatCard({ icon, value, label, T, color }) {
   return (
     <div style={{
-      background: T.surface2, borderRadius: 12, padding: "16px 12px",
+      background: T.surface2, borderRadius: 8, padding: "16px 12px",
       textAlign: "center", border: `1px solid ${T.border}`,
     }}>
       <div style={{ fontSize: 22, marginBottom: 4 }}>{icon}</div>
-      <div style={{ fontSize: 28, fontWeight: 800, color: color || T.accent, lineHeight: 1 }}>{value}</div>
-      <div style={{ fontSize: 10, fontWeight: 700, color: T.muted, marginTop: 4, letterSpacing: 0.5, textTransform: "uppercase" }}>{label}</div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: color || T.accent, lineHeight: 1 }}>{value}</div>
+      <div style={{ fontSize: 10, fontWeight: 700, color: T.muted, marginTop: 4, letterSpacing: 0 }}>{label}</div>
     </div>
   );
 }
@@ -394,8 +396,8 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <ThemeToggle dark={dark} onToggle={onToggleTheme} T={T} />
           {onDashboard
-            ? <button onClick={onDashboard} style={{ background: "none", border: `1.5px solid ${T.border}`, borderRadius: 8, padding: "8px 18px", fontSize: 13, fontWeight: 700, color: T.text, cursor: "pointer" }}>My Dashboard</button>
-            : <button onClick={onLogin} style={{ background: "none", border: `1.5px solid ${T.border}`, borderRadius: 8, padding: "8px 18px", fontSize: 13, fontWeight: 700, color: T.text, cursor: "pointer" }}>Sign In</button>
+            ? <button onClick={onDashboard} style={{ background: "none", border: `1px solid ${T.border}`, borderRadius: 8, padding: "8px 18px", fontSize: 13, fontWeight: 700, color: T.text, cursor: "pointer" }}>My Dashboard</button>
+            : <button onClick={onLogin} style={{ background: "none", border: `1px solid ${T.border}`, borderRadius: 8, padding: "8px 18px", fontSize: 13, fontWeight: 700, color: T.text, cursor: "pointer" }}>Sign In</button>
           }
         </div>
       </div>
@@ -405,23 +407,23 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
         {/* Background image */}
         <div style={{ position: "relative", height: 420, overflow: "hidden" }}>
           <img src={UNSPLASH.hero} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          <div style={{ position: "absolute", inset: 0, background: dark ? "linear-gradient(to bottom, rgba(13,17,23,0.4) 0%, rgba(13,17,23,0.95) 100%)" : "linear-gradient(to bottom, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.9) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: dark ? "linear-gradient(to bottom, rgba(21,24,27,0.4) 0%, rgba(21,24,27,0.95) 100%)" : "linear-gradient(to bottom, rgba(21,24,27,0.3) 0%, rgba(15,23,42,0.9) 100%)" }} />
 
           {/* Hero text over image */}
           <div className="fu" style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 24px 32px", paddingTop: "80px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", backdropFilter: "blur(8px)", borderRadius: 50, padding: "6px 14px", marginBottom: 16, border: "1px solid rgba(255,255,255,0.15)" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", borderRadius: 6, padding: "6px 14px", marginBottom: 16, border: "1px solid rgba(255,255,255,0.15)" }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#3fb950", animation: "shimmer 2s infinite" }} />
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: 0.5 }}>Now launching in Marysville, OH</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: 0 }}>Now launching in Marysville, OH</span>
             </div>
-            <h1 style={{ fontSize: "clamp(28px,6vw,40px)", fontWeight: 800, color: "#fff", lineHeight: 1.1, letterSpacing: -0.5, marginBottom: 12, textAlign: "center" }}>
+            <h1 style={{ fontSize: "clamp(28px,6vw,40px)", fontWeight: 700, color: "#fff", lineHeight: 1.1, letterSpacing: -0.5, marginBottom: 12, textAlign: "center" }}>
               The Safer &<br />
-              <span style={{ color: T.goldLight }}>Smarter Way</span><br />
+              Smarter Way<br />
               to Hire.
             </h1>
             <p style={{ fontSize: 15, fontWeight: 500, color: "rgba(255,255,255,0.75)", lineHeight: 1.6, maxWidth: 340, textAlign: "center" }}>
               The easiest way to connect homeowners with trusted local pros.
             </p>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "#f0b429", textAlign: "center", marginTop: 10, letterSpacing: 0.5 }}>
+            <p style={{ fontSize: 12, fontWeight: 600, color: "#f0b429", textAlign: "center", marginTop: 10, letterSpacing: 0 }}>
               Handyman · Power Washing · Painting · Junk Removal
             </p>
           </div>
@@ -430,20 +432,20 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
 
       {/* Role selection */}
       <div className="fu" style={{ padding: "28px 20px 0" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, color: T.muted, letterSpacing: 2, textTransform: "uppercase", marginBottom: 14, textAlign: "center" }}>Get started as a…</p>
+        <p style={{ fontSize: 12, fontWeight: 700, color: T.muted, letterSpacing: 0, marginBottom: 14, textAlign: "center" }}>Get started as a</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
 
           {/* Homeowner card */}
           <button onClick={() => onSelect("homeowner", "signup")} style={{
-            background: T.card, border: `1.5px solid ${T.cardBorder}`,
-            borderRadius: 16, padding: 0, cursor: "pointer", overflow: "hidden",
-            boxShadow: T.shadow, textAlign: "center", transition: "transform 0.2s, box-shadow 0.2s",
+            background: T.card, border: `1px solid ${T.cardBorder}`,
+            borderRadius: 8, padding: 0, cursor: "pointer", overflow: "hidden",
+            textAlign: "center", transition: "transform 0.2s, box-shadow 0.2s",
           }}>
             <div style={{ position: "relative", height: 120, overflow: "hidden" }}>
               <img src={UNSPLASH.home} alt="Home" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.75) 100%)" }} />
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(21,24,27,0.3) 0%, rgba(15,23,42,0.75) 100%)" }} />
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Homeowner</p>
+                <p style={{ fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Homeowner</p>
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Post a job, get bids, hire a local pro</p>
               </div>
             </div>
@@ -451,9 +453,9 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
 
           {/* Contractor card */}
           <button onClick={() => onSelect("contractor", "signup")} style={{
-            background: T.card, border: `1.5px solid ${T.cardBorder}`,
-            borderRadius: 16, padding: 0, cursor: "pointer", overflow: "hidden",
-            boxShadow: T.shadow, textAlign: "center", transition: "transform 0.2s",
+            background: T.card, border: `1px solid ${T.cardBorder}`,
+            borderRadius: 8, padding: 0, cursor: "pointer", overflow: "hidden",
+            textAlign: "center", transition: "transform 0.2s",
           }}>
             <div style={{ position: "relative", height: 120, overflow: "hidden", display: "flex" }}>
               <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
@@ -462,9 +464,9 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
               <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
                 <img src={UNSPLASH.powerwash} alt="Power Washing" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(15,23,42,0.2) 0%, rgba(15,23,42,0.8) 100%)" }} />
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(21,24,27,0.2) 0%, rgba(15,23,42,0.8) 100%)" }} />
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Service Pro</p>
+                <p style={{ fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Service Pro</p>
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Browse jobs, place bids, get hired</p>
               </div>
             </div>
@@ -472,8 +474,8 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
         </div>
 
         {/* How it works strip */}
-        <div style={{ margin: "40px 0 0", background: T.surface2, borderRadius: 16, padding: "20px 18px", border: `1px solid ${T.border}` }}>
-          <p style={{ fontSize: 12, fontWeight: 700, color: T.muted, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 16 }}>How It Works</p>
+        <div style={{ margin: "40px 0 0", background: T.surface2, borderRadius: 8, padding: "20px 18px", border: `1px solid ${T.border}` }}>
+          <p style={{ fontSize: 12, fontWeight: 700, color: T.muted, letterSpacing: 0, marginBottom: 16 }}>How It Works</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
               ["1", "Snap a Photo", "Homeowner takes a photo of the job and posts it"],
@@ -481,7 +483,7 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
               ["3", "Get Hired", "Homeowner picks the best bid and contacts the pro directly"],
             ].map(([num, title, desc]) => (
               <div key={title} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-                <div style={{ width: 28, height: 28, borderRadius: "50%", background: T.accent, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, color: "#fff", flexShrink: 0 }}>{num}</div>
+                <div style={{ width: 28, height: 28, borderRadius: "50%", background: T.accent, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: "#17120e", flexShrink: 0 }}>{num}</div>
                 <div>
                   <p style={{ fontSize: 14, fontWeight: 700, color: T.text }}>{title}</p>
                   <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, lineHeight: 1.5 }}>{desc}</p>
@@ -543,9 +545,9 @@ function LoginScreen({ T, dark, onToggleTheme, onBack, onLogin }) {
             <p style={{ fontSize: 15, fontWeight: 700, color: T.text, marginBottom: 16 }}>Which account would you like to use?</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 14 }}>
               {accounts.map(a => (
-                <button key={a.id} onClick={() => onLogin(a)} style={{ padding: "16px 20px", borderRadius: 12, border: `1.5px solid ${T.border}`, background: T.surface2, cursor: "pointer", textAlign: "left", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <button key={a.id} onClick={() => onLogin(a)} style={{ padding: "16px 20px", borderRadius: 8, border: `1px solid ${T.border}`, background: T.surface2, cursor: "pointer", textAlign: "left", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div>
-                    <p style={{ fontSize: 15, fontWeight: 800, color: T.text }}>{a.role === "contractor" ? "Service Pro" : "Homeowner"}</p>
+                    <p style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{a.role === "contractor" ? "Service Pro" : "Homeowner"}</p>
                     <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>{a.first_name} {a.last_name}</p>
                   </div>
                   <span style={{ fontSize: 18, color: T.muted }}>›</span>
@@ -569,7 +571,7 @@ function LoginScreen({ T, dark, onToggleTheme, onBack, onLogin }) {
             <p style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 8 }}>Welcome back</p>
           </div>
           <Card T={T}>
-            <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 20 }}>Sign In</h2>
+            <h2 style={{ fontSize: 26, fontWeight: 700, color: T.text, marginBottom: 20 }}>Sign In</h2>
             <Field label="Email" icon="" T={T}><input style={iS(T)} type="email" placeholder="" value={email} onChange={e => setEmail(e.target.value)} /></Field>
             <Field label="Password" icon="" T={T}><input style={iS(T)} type="password" placeholder="" value={pw} onChange={e => setPw(e.target.value)} onKeyDown={e => e.key === "Enter" && handle()} /></Field>
             {err && <p style={{ fontSize: 12, color: T.red, fontWeight: 600, marginBottom: 12 }}>{err}</p>}
@@ -646,7 +648,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
   const screens = [
     // Account
     <div className="fu" key="c0">
-      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 20 }}>Create Account</h2>
+      <h2 style={{ fontSize: 26, fontWeight: 700, color: T.text, marginBottom: 20 }}>Create Account</h2>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         <Field label="First Name" icon="" error={errors.firstName} T={T}><input style={iS(T)} placeholder="" value={d.firstName || ""} onChange={e => u("firstName", e.target.value)} /></Field>
         <Field label="Last Name" icon="" error={errors.lastName} T={T}><input style={iS(T)} placeholder="" value={d.lastName || ""} onChange={e => u("lastName", e.target.value)} /></Field>
@@ -662,7 +664,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
 
     // Profile
     <div className="fu" key="c1">
-      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 4 }}>Your Profile</h2>
+      <h2 style={{ fontSize: 26, fontWeight: 700, color: T.text, marginBottom: 4 }}>Your Profile</h2>
       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 18 }}>What homeowners will see when you bid.</p>
       <Field label="Business or Your Name" icon="" T={T}><input style={iS(T)} placeholder="" value={d.businessName || ""} onChange={e => u("businessName", e.target.value)} /></Field>
       <Field label="City & State" icon="" T={T}><input style={iS(T)} placeholder="" value={d.city || ""} onChange={e => u("city", e.target.value)} /></Field>
@@ -674,7 +676,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
       </Field>
 
       <div style={{ marginBottom: 14 }}>
-        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 10, letterSpacing: 0.4, textTransform: "uppercase" }}>What services do you offer?</label>
+        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 10, letterSpacing: 0.4 }}>What services do you offer?</label>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {CATEGORIES.map(cat => {
             const selected = (d.trades || []).includes(cat.id);
@@ -682,7 +684,7 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
               <div key={cat.id} onClick={() => {
                 const current = d.trades || [];
                 u("trades", selected ? current.filter(t => t !== cat.id) : [...current, cat.id]);
-              }} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 10, border: `1.5px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color + "15" : T.surface2, cursor: "pointer" }}>
+              }} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 6, border: `1px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color + "15" : T.surface2, cursor: "pointer" }}>
                 
                 <span style={{ fontSize: 14, fontWeight: 700, color: selected ? cat.color : T.text }}>{cat.label}</span>
                 <span style={{ marginLeft: "auto", width: 20, height: 20, borderRadius: "50%", border: `2px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff" }}>{selected ? "✓" : ""}</span>
@@ -693,8 +695,8 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
       </div>
 
       <div style={{ marginBottom: 14 }}>
-        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4, textTransform: "uppercase" }}>About Your Work</label>
-        <textarea placeholder="Describe what you do, what you specialize in, why homeowners should hire you…" value={d.bio || ""} onChange={e => u("bio", e.target.value)} style={{ width: "100%", minHeight: 90, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
+        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4 }}>About Your Work</label>
+        <textarea placeholder="Describe what you do, what you specialize in, why homeowners should hire you…" value={d.bio || ""} onChange={e => u("bio", e.target.value)} style={{ width: "100%", minHeight: 90, padding: "12px 14px", background: T.surface2, border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
       </div>
       <div style={{ display: "flex", gap: 10 }}>
         <Btn variant="secondary" onClick={() => setStep(0)} T={T} style={{ width: 48, padding: "14px 0", flexShrink: 0 }}>←</Btn>
@@ -704,21 +706,21 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
 
     // Verify
     <div className="fu" key="c2">
-      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 4 }}>Get Verified</h2>
+      <h2 style={{ fontSize: 26, fontWeight: 700, color: T.text, marginBottom: 4 }}>Get Verified</h2>
       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 16 }}>Verified pros get the most jobs and appear first.</p>
 
-      <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", marginBottom: 18, minHeight: 84, background: T.accentGlow }}>
+      <div style={{ position: "relative", borderRadius: 8, overflow: "hidden", marginBottom: 18, minHeight: 84, background: T.accentGlow }}>
         
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: "0 20px", gap: 14 }}>
           <div style={{ fontSize: 32 }}></div>
           <div>
-            <p style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>Verified Pro Badge</p>
+            <p style={{ fontSize: 15, fontWeight: 700, color: "#fff" }}>Verified Pro Badge</p>
             <p style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>Appears on your profile in search results</p>
           </div>
         </div>
       </div>
 
-      <div style={{ background: T.surface2, borderRadius: 14, padding: 18, marginBottom: 16 }}>
+      <div style={{ background: T.surface2, borderRadius: 8, padding: 18, marginBottom: 16 }}>
         <p style={{ fontSize: 13, fontWeight: 700, color: T.text, marginBottom: 14 }}> What to send us:</p>
         {[
           ["", "Insurance Certificate (COI)", "Photo of your general liability insurance"],
@@ -733,21 +735,21 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
         ))}
       </div>
 
-      <div style={{ background: T.greenBg, border: `1.5px solid ${T.greenBorder}`, borderRadius: 12, padding: "16px 18px", marginBottom: 16, textAlign: "center" }}>
+      <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 8, padding: "16px 18px", marginBottom: 16, textAlign: "center" }}>
         <p style={{ fontSize: 22, marginBottom: 8 }}></p>
-        <p style={{ fontSize: 14, fontWeight: 800, color: T.green, marginBottom: 8 }}>Email your photos directly to us</p>
-        <a href={`mailto:kyle@usehirehero.com?subject=HireHero Verification - ${d.firstName || ""} ${d.lastName || ""}`} style={{ display: "block", background: T.accent, borderRadius: 10, padding: "14px", border: "none", fontSize: 15, fontWeight: 800, color: "#fff", textDecoration: "none", marginBottom: 8, textAlign: "center" }}>
+        <p style={{ fontSize: 14, fontWeight: 700, color: T.green, marginBottom: 8 }}>Email your photos directly to us</p>
+        <a href={`mailto:kyle@usehirehero.com?subject=HireHero Verification - ${d.firstName || ""} ${d.lastName || ""}`} style={{ display: "block", background: T.accent, borderRadius: 6, padding: "14px", border: "none", fontSize: 15, fontWeight: 700, color: "#17120e", textDecoration: "none", marginBottom: 8, textAlign: "center" }}>
           Send Verification Docs
         </a>
         <p style={{ fontSize: 11, color: T.muted, fontWeight: 600 }}>Tap above — your name is pre-filled in the subject line</p>
       </div>
 
-      <div style={{ background: T.goldGlow, border: `1px solid ${T.gold}40`, borderRadius: 10, padding: "11px 14px", marginBottom: 18 }}>
+      <div style={{ background: T.goldGlow, border: `1px solid ${T.gold}40`, borderRadius: 6, padding: "11px 14px", marginBottom: 18 }}>
         <p style={{ fontSize: 12, fontWeight: 700, color: T.gold }}>⏱ Reviewed within 1–2 business days. Browse and bid on jobs right away while you wait.</p>
       </div>
 
       {err && <p style={{ fontSize: 12, color: T.red, fontWeight: 600, marginBottom: 12 }}>{err}</p>}
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 10 }}>
+      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 6 }}>
         <input type="checkbox" id="contractor-terms" checked={termsAgreed} onChange={e => setTermsAgreed(e.target.checked)} style={{ marginTop: 2, cursor: "pointer", width: 16, height: 16, flexShrink: 0 }} />
         <label htmlFor="contractor-terms" style={{ fontSize: 12, color: T.muted, fontWeight: 500, lineHeight: 1.6, cursor: "pointer" }}>
           I agree to the <span onClick={() => setShowTerms(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Terms of Service</span> and <span onClick={() => setShowPrivacy(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Privacy Policy</span>. I am 18 or older. I am responsible for any licenses my type of work requires.
@@ -764,11 +766,11 @@ function ContractorSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
     // Done
     <div className="fu" key="c3" style={{ textAlign: "center" }}>
       <div className="pop" style={{ fontSize: 64, marginBottom: 16 }}></div>
-      <h2 style={{ fontSize: 30, fontWeight: 800, color: T.text, marginBottom: 10 }}>You're In, {d.firstName}!</h2>
+      <h2 style={{ fontSize: 30, fontWeight: 700, color: T.text, marginBottom: 10 }}>You're In, {d.firstName}!</h2>
       <p style={{ fontSize: 14, color: T.muted, fontWeight: 500, lineHeight: 1.7, marginBottom: 24 }}>
         Profile submitted. Send your verification photos to our team and we'll activate your badge within 1–2 days.
       </p>
-      <div style={{ background: T.surface2, borderRadius: 14, padding: 18, marginBottom: 24, textAlign: "left" }}>
+      <div style={{ background: T.surface2, borderRadius: 8, padding: 18, marginBottom: 24, textAlign: "left" }}>
         {[["", "Confirmation sent", `Check ${d.email}`], ["", "We review your docs", "1–2 business days"], ["", "Verified Pro Badge", "Added to your profile"], ["", "Jobs start coming in", "From homeowners near you"]].map(([ic, title, sub]) => (
           <div key={title} style={{ display: "flex", gap: 12, marginBottom: 12, alignItems: "flex-start" }}>
             <span style={{ fontSize: 18, flexShrink: 0 }}>{ic}</span>
@@ -839,7 +841,7 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
 
   const screens = [
     <div className="fu" key="h0">
-      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 4 }}>Create Account</h2>
+      <h2 style={{ fontSize: 26, fontWeight: 700, color: T.text, marginBottom: 4 }}>Create Account</h2>
       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 18 }}>Free to join. Post your first job in minutes.</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         <Field label="First Name" icon="" error={errors.firstName} T={T}><input style={iS(T)} placeholder="" value={d.firstName || ""} onChange={e => u("firstName", e.target.value)} /></Field>
@@ -855,13 +857,13 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
     </div>,
 
     <div className="fu" key="h1">
-      <h2 style={{ fontSize: 26, fontWeight: 800, color: T.text, marginBottom: 4 }}>Your Home</h2>
+      <h2 style={{ fontSize: 26, fontWeight: 700, color: T.text, marginBottom: 4 }}>Your Home</h2>
       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 18 }}>Helps us match nearby handymen to you.</p>
       <Field label="Street Address" icon="" T={T}><input style={iS(T)} placeholder="" value={d.address || ""} onChange={e => u("address", e.target.value)} /></Field>
       <Field label="City & State" icon="" T={T}><input style={iS(T)} placeholder="" value={d.city || ""} onChange={e => u("city", e.target.value)} /></Field>
       <Field label="Zip Code" icon="" T={T}><input style={iS(T)} placeholder="" value={d.zip || ""} onChange={e => u("zip", e.target.value)} /></Field>
       {err && <p style={{ fontSize: 12, color: T.red, fontWeight: 600, marginBottom: 12 }}>{err}</p>}
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 10 }}>
+      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 6 }}>
         <input type="checkbox" id="homeowner-terms" checked={termsAgreed} onChange={e => setTermsAgreed(e.target.checked)} style={{ marginTop: 2, cursor: "pointer", width: 16, height: 16, flexShrink: 0 }} />
         <label htmlFor="homeowner-terms" style={{ fontSize: 12, color: T.muted, fontWeight: 500, lineHeight: 1.6, cursor: "pointer" }}>
           I agree to the <span onClick={() => setShowTerms(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Terms of Service</span> and <span onClick={() => setShowPrivacy(true)} style={{ color: T.accent, fontWeight: 700, textDecoration: "underline" }}>Privacy Policy</span>. I am 18 or older.
@@ -877,7 +879,7 @@ function HomeownerSignup({ T, dark, onToggleTheme, onDone, onLogin, onBack }) {
 
     <div className="fu" key="h2" style={{ textAlign: "center" }}>
       <div className="pop" style={{ fontSize: 64, marginBottom: 16 }}></div>
-      <h2 style={{ fontSize: 30, fontWeight: 800, color: T.text, marginBottom: 10 }}>Welcome, {d.firstName}!</h2>
+      <h2 style={{ fontSize: 30, fontWeight: 700, color: T.text, marginBottom: 10 }}>Welcome, {d.firstName}!</h2>
       <p style={{ fontSize: 14, color: T.muted, fontWeight: 500, lineHeight: 1.7, marginBottom: 24 }}>Your account is ready. Post your first job now and get bids fast.</p>
       <Btn onClick={() => onDone(session.get())} T={T}>Post My First Job →</Btn>
     </div>,
@@ -1010,12 +1012,12 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
       {/* Hero header */}
       <div style={{ position: "relative", margin: "16px 16px 0", borderRadius: 18, overflow: "hidden", minHeight: 230, background: T.surface2 }}>
         
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg,${T.accent}cc,${T.blueDeep || "#0d2a6e"}cc)`, opacity: 0.7 }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(21,24,27,0.72)" }} />
         <div style={{ position: "absolute", inset: 0, padding: "20px 20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div>
-              <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.65)", marginBottom: 4, letterSpacing: 0.5 }}>Welcome back </p>
-              <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 10 }}>{user.business_name || `${user.first_name} ${user.last_name}`}</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.65)", marginBottom: 4, letterSpacing: 0 }}>Welcome back </p>
+              <p style={{ fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 10 }}>{user.business_name || `${user.first_name} ${user.last_name}`}</p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ background: (verified ? "#3fb950" : T.gold) + "30", border: `1px solid ${verified ? "#3fb950" : T.gold}60`, borderRadius: 6, padding: "3px 10px", fontSize: 11, fontWeight: 700, color: verified ? "#3fb950" : T.gold }}>
                   {verified ? " Verified Pro" : "⏳ Pending Verification"}
@@ -1028,10 +1030,10 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginTop: 14 }}>
             {[["", jobs.length, "Open Jobs"], ["", myBids.length, "My Bids"], ["", wonBids.length, "Won"]].map(([ic, v, l]) => (
-              <div key={l} style={{ background: "rgba(255,255,255,0.1)", backdropFilter: "blur(8px)", borderRadius: 10, padding: "10px 8px", textAlign: "center", border: "1px solid rgba(255,255,255,0.15)" }}>
+              <div key={l} style={{ background: "rgba(255,255,255,0.1)", borderRadius: 6, padding: "10px 8px", textAlign: "center", border: "1px solid rgba(255,255,255,0.15)" }}>
                 <div style={{ fontSize: 16 }}>{ic}</div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: "#fff" }}>{v}</div>
-                <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(255,255,255,0.6)", letterSpacing: 0.5, textTransform: "uppercase" }}>{l}</div>
+                <div style={{ fontSize: 24, fontWeight: 700, color: "#fff" }}>{v}</div>
+                <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(255,255,255,0.6)", letterSpacing: 0 }}>{l}</div>
               </div>
             ))}
           </div>
@@ -1039,20 +1041,20 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
       </div>
 
       {!verified && (
-        <div style={{ margin: "12px 16px 0", background: T.goldGlow, border: `1.5px solid ${T.gold}50`, borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+        <div style={{ margin: "12px 16px 0", background: T.goldGlow, border: `1px solid ${T.gold}50`, borderRadius: 8, padding: "12px 16px", display: "flex", gap: 10 }}>
           <span style={{ fontSize: 18 }}></span>
           <div>
             <p style={{ fontSize: 13, fontWeight: 700, color: T.gold }}>Verification in progress</p>
             <p style={{ fontSize: 11, fontWeight: 500, color: T.muted }}>Email your insurance certificate · Approved in 1–2 days</p>
-            <a href={`mailto:kyle@usehirehero.com?subject=HireHero Verification - ${user.first_name} ${user.last_name}`} style={{ display: "inline-block", marginTop: 8, background: T.gold, color: "#000", borderRadius: 8, padding: "8px 14px", fontSize: 12, fontWeight: 800, textDecoration: "none" }}>Send Insurance Certificate</a>
+            <a href={`mailto:kyle@usehirehero.com?subject=HireHero Verification - ${user.first_name} ${user.last_name}`} style={{ display: "inline-block", marginTop: 8, background: T.gold, color: "#000", borderRadius: 8, padding: "8px 14px", fontSize: 12, fontWeight: 700, textDecoration: "none" }}>Send Insurance Certificate</a>
           </div>
         </div>
       )}
 
       {/* Tabs */}
-      <div style={{ display: "flex", margin: "14px 16px 0", background: T.surface, borderRadius: 12, padding: 4, border: `1px solid ${T.border}` }}>
+      <div style={{ display: "flex", margin: "14px 16px 0", background: T.surface, borderRadius: 8, padding: 4, border: `1px solid ${T.border}` }}>
         {[["jobs", " Jobs"], ["bids", " Bids"], ["profile", " Profile"]].map(([t, l]) => (
-          <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: "10px 4px", borderRadius: 10, border: "none", fontSize: 12, fontWeight: 700, cursor: "pointer", background: tab === t ? T.accent : "transparent", color: tab === t ? "#fff" : T.muted, transition: "all 0.2s" }}>{l}</button>
+          <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: "10px 4px", borderRadius: 6, border: "none", fontSize: 12, fontWeight: 700, cursor: "pointer", background: tab === t ? T.accent : "transparent", color: tab === t ? "#17120e" : T.muted, transition: "all 0.2s" }}>{l}</button>
         ))}
       </div>
 
@@ -1066,11 +1068,11 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                   : jobs.map((job, idx) => {
                     const alreadyBidThis = myBids.some(b => b.job_id === job.id);
                     return (
-                      <div key={job.id} style={{ background: T.card, borderRadius: 16, marginBottom: 14, border: `1px solid ${T.cardBorder}`, boxShadow: T.shadow, overflow: "hidden" }}>
+                      <div key={job.id} style={{ background: T.card, borderRadius: 8, marginBottom: 14, border: `1px solid ${T.cardBorder}`, overflow: "hidden" }}>
                         {job.photo_url && <img src={job.photo_url} alt="" style={{ width: "100%", height: 180, objectFit: "cover" }} />}
                         <div style={{ padding: 16 }}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-                            <p style={{ fontSize: 16, fontWeight: 800, color: T.text }}>{job.title}</p>
+                            <p style={{ fontSize: 16, fontWeight: 700, color: T.text }}>{job.title}</p>
                           </div>
                           <p style={{ fontSize: 12, color: T.muted, fontWeight: 600, marginBottom: 8 }}> {job.city} · {timeAgo(job.created_at)}</p>
                           <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, lineHeight: 1.55, marginBottom: 12 }}>{job.description}</p>
@@ -1080,12 +1082,12 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                             <span style={{ fontSize: 12, color: T.muted, fontWeight: 600 }}>{job.bid_count || 0} bid{job.bid_count !== 1 ? "s" : ""}</span>
                           </div>
                           {alreadyBidThis
-                            ? <div style={{ background: T.greenBg, borderRadius: 10, padding: "10px", textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}>You placed a bid on this job</div>
+                            ? <div style={{ background: T.greenBg, borderRadius: 6, padding: "10px", textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}>You placed a bid on this job</div>
                             : <div style={{ display: "flex", gap: 8 }}>
                                 <Btn onClick={() => verified ? setSelectedJob(job) : null} disabled={!verified} variant={verified ? "primary" : "secondary"} T={T} style={{ flex: 2 }}>
                                   {verified ? "Place Bid" : "Verify to Bid"}
                                 </Btn>
-                                <button onClick={() => setAskingJob(job)} style={{ flex: 1, padding: "12px", borderRadius: 10, border: `1.5px solid ${T.border}`, background: T.surface2, color: T.text, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Ask ?</button>
+                                <button onClick={() => setAskingJob(job)} style={{ flex: 1, padding: "12px", borderRadius: 6, border: `1px solid ${T.border}`, background: T.surface2, color: T.text, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Ask ?</button>
                               </div>
                           }
                         </div>
@@ -1101,23 +1103,23 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                 {myBids.length === 0
                   ? <EmptyState T={T} icon="" title="No bids yet" sub="Browse available jobs and place your first bid." action={<Btn onClick={() => setTab("jobs")} T={T} style={{ maxWidth: 200, margin: "0 auto" }}>Browse Jobs</Btn>} />
                   : myBids.map(bid => (
-                    <div key={bid.id} style={{ background: T.card, borderRadius: 14, padding: 16, marginBottom: 12, border: `1.5px solid ${bid.status === "accepted" ? T.green : T.cardBorder}` }}>
+                    <div key={bid.id} style={{ background: T.card, borderRadius: 8, padding: 16, marginBottom: 12, border: `1px solid ${bid.status === "accepted" ? T.green : T.cardBorder}` }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                        <p style={{ fontSize: 15, fontWeight: 800, color: T.text }}>Bid submitted</p>
+                        <p style={{ fontSize: 15, fontWeight: 700, color: T.text }}>Bid submitted</p>
                         <Badge color={bid.status === "accepted" ? T.green : bid.status === "declined" ? T.muted : T.gold} T={T}>
                           {bid.status === "accepted" ? " Won" : bid.status === "declined" ? "Not selected" : "⏳ Pending"}
                         </Badge>
                       </div>
                       <p style={{ fontSize: 12, color: T.muted, fontWeight: 600, marginBottom: 8 }}>{timeAgo(bid.created_at)}</p>
-                      <span style={{ background: T.accentGlow, color: T.accent, borderRadius: 6, padding: "4px 12px", fontSize: 14, fontWeight: 800 }}>Your bid: ${bid.amount}</span>
+                      <span style={{ background: T.accentGlow, color: T.accent, borderRadius: 6, padding: "4px 12px", fontSize: 14, fontWeight: 700 }}>Your bid: ${bid.amount}</span>
                       {bid.note && <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 10, fontStyle: "italic", lineHeight: 1.5 }}>"{bid.note}"</p>}
                       {bid.status === "accepted" && (
                         <div style={{ marginTop: 12 }}>
-                          <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 10, padding: "12px 14px", marginBottom: 10, textAlign: "center" }}>
-                            <p style={{ fontSize: 18, fontWeight: 800, color: T.green, marginBottom: 4 }}>Congratulations!</p>
+                          <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 6, padding: "12px 14px", marginBottom: 10, textAlign: "center" }}>
+                            <p style={{ fontSize: 18, fontWeight: 700, color: T.green, marginBottom: 4 }}>Congratulations!</p>
                             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500 }}>You won the bid for ${bid.amount}. Reach out to the homeowner to get started.</p>
                           </div>
-                          <a href={`tel:${bid.homeowner_phone}`} style={{ display: "flex", alignItems: "center", gap: 10, background: T.surface2, borderRadius: 10, padding: "10px 12px", textDecoration: "none", border: `1px solid ${T.border}` }}>
+                          <a href={`tel:${bid.homeowner_phone}`} style={{ display: "flex", alignItems: "center", gap: 10, background: T.surface2, borderRadius: 6, padding: "10px 12px", textDecoration: "none", border: `1px solid ${T.border}` }}>
                             <div>
                               <p style={{ fontSize: 13, fontWeight: 700, color: T.text }}>{bid.homeowner_name}</p>
                               <p style={{ fontSize: 12, color: T.accent, fontWeight: 600 }}>{bid.homeowner_phone || "Contact via app"}</p>
@@ -1135,12 +1137,12 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                                 type: "complete", read: false,
                               });
                               load();
-                            }} style={{ width: "100%", marginTop: 10, padding: "12px", borderRadius: 10, border: "none", background: T.green, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+                            }} style={{ width: "100%", marginTop: 10, padding: "12px", borderRadius: 6, border: "none", background: T.green, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
                               Mark Job Complete
                             </button>
                           )}
                           {bid.job_completed && (
-                            <div style={{ marginTop: 10, background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 10, padding: "10px 14px", textAlign: "center" }}>
+                            <div style={{ marginTop: 10, background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 6, padding: "10px 14px", textAlign: "center" }}>
                               <p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>Job marked complete. Waiting for homeowner approval.</p>
                               <p style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 4 }}>The homeowner will approve the job or open a dispute.</p>
                             </div>
@@ -1162,11 +1164,11 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                       {user.avatar_url ? <img src={user.avatar_url} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} alt="" /> : user.first_name?.[0]}
                     </div>
                     <div style={{ flex: 1 }}>
-                      <p style={{ fontSize: 18, fontWeight: 800, color: T.text }}>{user.business_name || `${user.first_name} ${user.last_name}`}</p>
+                      <p style={{ fontSize: 18, fontWeight: 700, color: T.text }}>{user.business_name || `${user.first_name} ${user.last_name}`}</p>
                       <p style={{ fontSize: 12, color: T.muted, fontWeight: 600 }}>{user.city}</p>
                       {verified && <span style={{ background: T.green + "20", color: T.green, fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 4, marginTop: 4, display: "inline-block" }}>Verified Pro</span>}
                     </div>
-                    <button onClick={() => editingProfile ? setEditingProfile(false) : startEdit()} style={{ background: T.accentGlow, border: `1.5px solid ${T.accent}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: T.accent, cursor: "pointer" }}>
+                    <button onClick={() => editingProfile ? setEditingProfile(false) : startEdit()} style={{ background: T.accentGlow, border: `1px solid ${T.accent}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: T.accent, cursor: "pointer" }}>
                       {editingProfile ? "Cancel" : "Edit"}
                     </button>
                   </div>
@@ -1184,7 +1186,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                         <Field label="Bio" icon="" T={T}><textarea style={{ ...iS(T), minHeight: 80 }} value={eData.bio || ""} onChange={e => eu("bio", e.target.value)} /></Field>
                         
                         <div style={{ marginBottom: 14 }}>
-                          <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 10, letterSpacing: 0.4, textTransform: "uppercase" }}>Services You Offer</label>
+                          <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 10, letterSpacing: 0.4 }}>Services You Offer</label>
                           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                             {CATEGORIES.map(cat => {
                               const currentTrades = eData.trades || (user.trades ? JSON.parse(user.trades) : []);
@@ -1193,7 +1195,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                                 <div key={cat.id} onClick={() => {
                                   const current = eData.trades || (user.trades ? JSON.parse(user.trades) : []);
                                   eu("trades", selected ? current.filter(t => t !== cat.id) : [...current, cat.id]);
-                                }} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px", borderRadius: 10, border: `1.5px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color + "15" : T.surface2, cursor: "pointer" }}>
+                                }} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px", borderRadius: 6, border: `1px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color + "15" : T.surface2, cursor: "pointer" }}>
                                   <span style={{ fontSize: 13, fontWeight: 700, color: selected ? cat.color : T.text, flex: 1 }}>{cat.label}</span>
                                   <span style={{ width: 20, height: 20, borderRadius: "50%", border: `2px solid ${selected ? cat.color : T.border}`, background: selected ? cat.color : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", flexShrink: 0 }}>{selected ? "✓" : ""}</span>
                                 </div>
@@ -1202,7 +1204,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                           </div>
                         </div>
                         <div style={{ borderTop: `1px solid ${T.border}`, paddingTop: 12, marginTop: 4 }}>
-                          <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 10 }}>Change Password</p>
+                          <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, letterSpacing: 0, marginBottom: 10 }}>Change Password</p>
                           <Field label="New Password" icon="" T={T}><input style={iS(T)} type="password" placeholder="Leave blank to keep current" value={eData.newPassword || ""} onChange={e => eu("newPassword", e.target.value)} /></Field>
                           <Field label="Confirm Password" icon="" T={T}><input style={iS(T)} type="password" placeholder="Confirm new password" value={eData.confirmPassword || ""} onChange={e => eu("confirmPassword", e.target.value)} /></Field>
                         </div>
@@ -1210,14 +1212,14 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                       </div>
                   )}
 
-                  {user.bio && <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, lineHeight: 1.6, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 10 }}>{user.bio}</p>}
+                  {user.bio && <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, lineHeight: 1.6, marginBottom: 14, padding: "12px 14px", background: T.surface2, borderRadius: 6 }}>{user.bio}</p>}
                 </Card>
 
                 {/* Past Work Photos */}
                 <Card T={T} style={{ marginBottom: 14 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                    <p style={{ fontSize: 16, fontWeight: 800, color: T.text }}>Past Work</p>
-                    <div onClick={() => document.getElementById("work-photo-upload").click()} style={{ background: T.accentGlow, border: `1.5px solid ${T.accent}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: T.accent, cursor: "pointer" }}>+ Add Photo</div>
+                    <p style={{ fontSize: 16, fontWeight: 700, color: T.text }}>Past Work</p>
+                    <div onClick={() => document.getElementById("work-photo-upload").click()} style={{ background: T.accentGlow, border: `1px solid ${T.accent}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: T.accent, cursor: "pointer" }}>+ Add Photo</div>
                     <input id="work-photo-upload" type="file" accept="image/*" multiple style={{ display: "none" }} onChange={async e => {
                       const files = Array.from(e.target.files).slice(0, 3);
                       const existing = JSON.parse(user.work_photos || "[]");
@@ -1237,7 +1239,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                         </div>
                       : <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
                           {photos.map((url, i) => (
-                            <div key={i} style={{ aspectRatio: "1", borderRadius: 10, overflow: "hidden", border: `1px solid ${T.border}` }}>
+                            <div key={i} style={{ aspectRatio: "1", borderRadius: 6, overflow: "hidden", border: `1px solid ${T.border}` }}>
                               <img src={url} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="" />
                             </div>
                           ))}
@@ -1247,7 +1249,7 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
 
                 {/* Google Reviews */}
                 <Card T={T}>
-                  <p style={{ fontSize: 16, fontWeight: 800, color: T.text, marginBottom: 4 }}>Google Reviews</p>
+                  <p style={{ fontSize: 16, fontWeight: 700, color: T.text, marginBottom: 4 }}>Google Reviews</p>
                   <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 14 }}>Paste your Google Business URL so homeowners can see your reviews.</p>
                   <Field label="Google Business URL" icon="" T={T}>
                     <input style={iS(T)} placeholder="maps.google.com/your-business" value={user.google_url || ""} onChange={async e => {
@@ -1257,14 +1259,14 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
                     }} />
                   </Field>
                   {user.google_url
-                    ? <a href={user.google_url.startsWith("http") ? user.google_url : `https://${user.google_url}`} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: 10, background: T.surface2, borderRadius: 10, padding: "12px 14px", textDecoration: "none", border: `1px solid ${T.border}` }}>
+                    ? <a href={user.google_url.startsWith("http") ? user.google_url : `https://${user.google_url}`} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: 10, background: T.surface2, borderRadius: 6, padding: "12px 14px", textDecoration: "none", border: `1px solid ${T.border}` }}>
                         <div>
                           <p style={{ fontSize: 13, fontWeight: 700, color: T.text }}>View My Google Reviews</p>
                           <p style={{ fontSize: 11, color: T.muted, fontWeight: 500 }}>Tap to open in Google Maps</p>
                         </div>
                         <span style={{ marginLeft: "auto", color: T.muted }}>›</span>
                       </a>
-                    : <div style={{ background: T.goldGlow, border: `1px solid ${T.gold}40`, borderRadius: 10, padding: "10px 14px" }}>
+                    : <div style={{ background: T.goldGlow, border: `1px solid ${T.gold}40`, borderRadius: 6, padding: "10px 14px" }}>
                         <p style={{ fontSize: 12, fontWeight: 600, color: T.gold }}>Adding your Google reviews builds trust and gets you more jobs.</p>
                       </div>
                   }
@@ -1280,14 +1282,14 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 200, display: "flex", alignItems: "flex-end" }} onClick={e => e.target === e.currentTarget && setAskingJob(null)}>
           <div className="fu" style={{ background: T.card, borderRadius: "20px 20px 0 0", padding: 24, width: "100%", maxHeight: "88vh", overflowY: "auto", border: `1px solid ${T.border}` }}>
             <div style={{ width: 36, height: 4, background: T.border, borderRadius: 2, margin: "0 auto 20px" }} />
-            <h3 style={{ fontSize: 22, fontWeight: 800, color: T.text, marginBottom: 4 }}>Ask a Question</h3>
+            <h3 style={{ fontSize: 22, fontWeight: 700, color: T.text, marginBottom: 4 }}>Ask a Question</h3>
             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 16 }}>{askingJob.title} · {askingJob.city}</p>
             <div style={{ marginBottom: 14 }}>
               <textarea
                 placeholder="Ask the homeowner anything about the job before you bid..."
                 value={questionText}
                 onChange={e => setQuestionText(e.target.value)}
-                style={{ width: "100%", minHeight: 100, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, color: T.text, outline: "none", lineHeight: 1.6 }}
+                style={{ width: "100%", minHeight: 100, padding: "12px 14px", background: T.surface2, border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 13, color: T.text, outline: "none", lineHeight: 1.6 }}
               />
             </div>
             <div style={{ display: "flex", gap: 10 }}>
@@ -1322,16 +1324,16 @@ function ContractorDashboard({ T, dark, onToggleTheme, user, onLogout, onHome, o
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 200, display: "flex", alignItems: "flex-end" }} onClick={e => e.target === e.currentTarget && setSelectedJob(null)}>
           <div className="fu" style={{ background: T.card, borderRadius: "20px 20px 0 0", padding: 24, width: "100%", maxHeight: "88vh", overflowY: "auto", border: `1px solid ${T.border}` }}>
             <div style={{ width: 36, height: 4, background: T.border, borderRadius: 2, margin: "0 auto 20px" }} />
-            <h3 style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Place Your Bid</h3>
+            <h3 style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 4 }}>Place Your Bid</h3>
             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 16 }}>{selectedJob.title} · {selectedJob.city}</p>
             
-            <div style={{ background: T.accentGlow, borderRadius: 10, padding: "10px 14px", marginBottom: 14 }}>
+            <div style={{ background: T.accentGlow, borderRadius: 6, padding: "10px 14px", marginBottom: 14 }}>
               <p style={{ fontSize: 12, fontWeight: 600, color: T.accent, lineHeight: 1.5 }}>Your bid is an estimate. The final price can only change if the homeowner approves it in the app.</p>
             </div>
             <Field label="Your Bid Amount ($)" icon="" T={T}><input style={iS(T)} type="number" placeholder="e.g. 150" value={bidAmount} onChange={e => setBidAmount(e.target.value)} /></Field>
             <div style={{ marginBottom: 14 }}>
-              <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4, textTransform: "uppercase" }}>Message to Homeowner</label>
-              <textarea placeholder="Introduce yourself, describe your approach…" value={bidNote} onChange={e => setBidNote(e.target.value)} style={{ width: "100%", minHeight: 80, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
+              <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4 }}>Message to Homeowner</label>
+              <textarea placeholder="Introduce yourself, describe your approach…" value={bidNote} onChange={e => setBidNote(e.target.value)} style={{ width: "100%", minHeight: 80, padding: "12px 14px", background: T.surface2, border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
             </div>
             <div style={{ display: "flex", gap: 10 }}>
               <Btn variant="secondary" onClick={() => setSelectedJob(null)} T={T} style={{ flex: 1 }}>Cancel</Btn>
@@ -1474,16 +1476,16 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
       {/* Hero header */}
       <div style={{ position: "relative", margin: "16px 16px 0", borderRadius: 18, overflow: "hidden", minHeight: 190, background: T.surface2 }}>
         
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,rgba(5,150,105,0.8),rgba(6,95,70,0.8))" }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(21,24,27,0.72)" }} />
         <div style={{ position: "absolute", inset: 0, padding: "20px 20px" }}>
           <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.65)", marginBottom: 4 }}>Welcome back </p>
-          <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 14 }}>{user.first_name} {user.last_name}</p>
+          <p style={{ fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 14 }}>{user.first_name} {user.last_name}</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
             {[["", myJobs.length, "My Jobs"], ["", myJobs.reduce((a, j) => a + (j.bid_count || 0), 0), "Bids Received"], ["", myJobs.filter(j => j.status === "complete").length, "Completed"]].map(([ic, v, l]) => (
-              <div key={l} style={{ background: "rgba(255,255,255,0.12)", backdropFilter: "blur(8px)", borderRadius: 10, padding: "10px 8px", textAlign: "center", border: "1px solid rgba(255,255,255,0.15)" }}>
+              <div key={l} style={{ background: "rgba(255,255,255,0.12)", borderRadius: 6, padding: "10px 8px", textAlign: "center", border: "1px solid rgba(255,255,255,0.15)" }}>
                 <div style={{ fontSize: 16 }}>{ic}</div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: "#fff" }}>{v}</div>
-                <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(255,255,255,0.6)", letterSpacing: 0.5, textTransform: "uppercase" }}>{l}</div>
+                <div style={{ fontSize: 24, fontWeight: 700, color: "#fff" }}>{v}</div>
+                <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(255,255,255,0.6)", letterSpacing: 0 }}>{l}</div>
               </div>
             ))}
           </div>
@@ -1491,9 +1493,9 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
       </div>
 
       {/* Tabs */}
-      <div style={{ display: "flex", margin: "14px 16px 0", background: T.surface, borderRadius: 12, padding: 4, border: `1px solid ${T.border}` }}>
+      <div style={{ display: "flex", margin: "14px 16px 0", background: T.surface, borderRadius: 8, padding: 4, border: `1px solid ${T.border}` }}>
         {[["jobs", "My Jobs"], ["post", "Post Job"], ["profile", "Profile"]].map(([t, l]) => (
-          <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: "10px 4px", borderRadius: 10, border: "none", fontSize: 11, fontWeight: 700, cursor: "pointer", background: tab === t ? T.green : "transparent", color: tab === t ? "#fff" : T.muted, transition: "all 0.2s" }}>{l}</button>
+          <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: "10px 4px", borderRadius: 6, border: "none", fontSize: 11, fontWeight: 700, cursor: "pointer", background: tab === t ? T.green : "transparent", color: tab === t ? "#fff" : T.muted, transition: "all 0.2s" }}>{l}</button>
         ))}
       </div>
 
@@ -1505,11 +1507,11 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                 {myJobs.length === 0
                   ? <EmptyState T={T} icon="" title="No jobs posted yet" sub="Post your first job and get bids in minutes." action={<Btn onClick={() => setTab("post")} T={T} style={{ maxWidth: 220, margin: "0 auto" }}> Post a Job</Btn>} />
                   : myJobs.map((job, idx) => (
-                    <div key={job.id} style={{ background: T.card, borderRadius: 16, marginBottom: 14, border: `1px solid ${T.cardBorder}`, boxShadow: T.shadow, overflow: "hidden" }}>
+                    <div key={job.id} style={{ background: T.card, borderRadius: 8, marginBottom: 14, border: `1px solid ${T.cardBorder}`, overflow: "hidden" }}>
                       {job.photo_url && <img src={job.photo_url} alt="" style={{ width: "100%", height: 180, objectFit: "cover" }} />}
                       <div style={{ padding: 16 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-                          <p style={{ fontSize: 16, fontWeight: 800, color: T.text }}>{job.title}</p>
+                          <p style={{ fontSize: 16, fontWeight: 700, color: T.text }}>{job.title}</p>
                           <span style={{ background: statusColor[job.status] + "20", color: statusColor[job.status], border: `1px solid ${statusColor[job.status]}40`, borderRadius: 6, padding: "3px 10px", fontSize: 11, fontWeight: 700, flexShrink: 0, marginLeft: 8 }}>{statusLabel[job.status]}</span>
                         </div>
                         <p style={{ fontSize: 12, color: T.muted, fontWeight: 600, marginBottom: 10 }}> {job.city} · {timeAgo(job.created_at)}</p>
@@ -1520,9 +1522,9 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                         {job.status === "open" && <Btn onClick={() => viewBids(job)} variant={(job.bid_count || 0) > 0 ? "primary" : "secondary"} T={T}>{(job.bid_count || 0) > 0 ? `View ${job.bid_count} Bid${job.bid_count > 1 ? "s" : ""} →` : "Waiting for bids…"}</Btn>}
                         {job.status === "in_progress" && (() => {
                           return (
-                            <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 12, padding: "14px 16px" }}>
-                              <p style={{ fontSize: 13, fontWeight: 800, color: T.green, marginBottom: 10 }}>Bid Accepted! Here is your contractor's contact info:</p>
-                              <a href={`tel:${job.contractor_phone}`} style={{ display: "flex", alignItems: "center", gap: 10, background: T.surface2, borderRadius: 10, padding: "12px 14px", textDecoration: "none", border: `1px solid ${T.border}` }}>
+                            <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 8, padding: "14px 16px" }}>
+                              <p style={{ fontSize: 13, fontWeight: 700, color: T.green, marginBottom: 10 }}>Bid Accepted! Here is your contractor's contact info:</p>
+                              <a href={`tel:${job.contractor_phone}`} style={{ display: "flex", alignItems: "center", gap: 10, background: T.surface2, borderRadius: 6, padding: "12px 14px", textDecoration: "none", border: `1px solid ${T.border}` }}>
                                 <div>
                                   <p style={{ fontSize: 13, fontWeight: 700, color: T.text }}>{job.contractor_name}</p>
                                   <p style={{ fontSize: 12, color: T.accent, fontWeight: 600 }}>{job.contractor_phone || "Phone not available"}</p>
@@ -1533,31 +1535,31 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                           );
                         })()}
                         {job.status === "pending_approval" && (
-                          <div style={{ background: T.surface2, border: `1px solid ${T.gold}40`, borderRadius: 12, padding: "14px 16px" }}>
-                            <p style={{ fontSize: 14, fontWeight: 800, color: T.gold, marginBottom: 6 }}>Job Marked Complete</p>
+                          <div style={{ background: T.surface2, border: `1px solid ${T.gold}40`, borderRadius: 8, padding: "14px 16px" }}>
+                            <p style={{ fontSize: 14, fontWeight: 700, color: T.gold, marginBottom: 6 }}>Job Marked Complete</p>
                             <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 14, lineHeight: 1.6 }}>Your contractor has marked this job as complete. Please approve if you are satisfied or open a dispute if there is an issue.</p>
                             <div style={{ display: "flex", gap: 8 }}>
                               <button onClick={async () => {
                                 await sb.update("jobs", { status: "complete" }, `?id=eq.${job.id}`);
                                 setMyJobs(prev => prev.map(j => j.id === job.id ? { ...j, status: "complete" } : j));
                                 if (job.accepted_contractor_id) await sb.insert("notifications", { user_id: job.accepted_contractor_id, message: `The homeowner approved "${job.title}". Nice work!`, type: "approved", read: false });
-                              }} style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: T.green, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Approve</button>
+                              }} style={{ flex: 1, padding: "12px", borderRadius: 6, border: "none", background: T.green, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Approve</button>
                               <button onClick={async () => {
                                 await sb.update("jobs", { status: "disputed" }, `?id=eq.${job.id}`);
                                 setMyJobs(prev => prev.map(j => j.id === job.id ? { ...j, status: "disputed" } : j));
                                 if (job.accepted_contractor_id) await sb.insert("notifications", { user_id: job.accepted_contractor_id, message: `The homeowner opened a dispute on "${job.title}". HireHero will contact you.`, type: "disputed", read: false });
                                 alert("Dispute opened. Kyle from HireHero will review and contact both parties within 24 hours.");
-                              }} style={{ flex: 1, padding: "12px", borderRadius: 10, border: `1px solid ${T.red}`, background: T.redBg, color: T.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Dispute</button>
+                              }} style={{ flex: 1, padding: "12px", borderRadius: 6, border: `1px solid ${T.red}`, background: T.redBg, color: T.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Dispute</button>
                             </div>
                           </div>
                         )}
                         {job.status === "disputed" && (
-                          <div style={{ background: T.redBg, border: `1px solid ${T.red}40`, borderRadius: 10, padding: "12px 14px", textAlign: "center" }}>
+                          <div style={{ background: T.redBg, border: `1px solid ${T.red}40`, borderRadius: 6, padding: "12px 14px", textAlign: "center" }}>
                             <p style={{ fontSize: 13, fontWeight: 700, color: T.red }}>Dispute opened. HireHero will review within 24 hours.</p>
                           </div>
                         )}
-                        {job.status === "complete" && <div style={{ background: T.greenBg, borderRadius: 10, padding: 10, textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}> Job complete</div>}
-                        {job.status === "open" && <button onClick={async () => { if (window.confirm("Delete this job?")) { await sb.delete("bids", `?job_id=eq.${job.id}`); await sb.delete("jobs", `?id=eq.${job.id}`); setMyJobs(prev => prev.filter(j => j.id !== job.id)); } }} style={{ width: "100%", marginTop: 8, padding: "10px", borderRadius: 10, border: `1px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Delete Job</button>}
+                        {job.status === "complete" && <div style={{ background: T.greenBg, borderRadius: 6, padding: 10, textAlign: "center", fontSize: 13, fontWeight: 700, color: T.green }}> Job complete</div>}
+                        {job.status === "open" && <button onClick={async () => { if (window.confirm("Delete this job?")) { await sb.delete("bids", `?job_id=eq.${job.id}`); await sb.delete("jobs", `?id=eq.${job.id}`); setMyJobs(prev => prev.filter(j => j.id !== job.id)); } }} style={{ width: "100%", marginTop: 8, padding: "10px", borderRadius: 6, border: `1px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Delete Job</button>}
                       </div>
                     </div>
                   ))
@@ -1570,15 +1572,15 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                 <Card T={T}>
                   {pStep === 0 && (
                     <div>
-                      <h3 style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Post a Job</h3>
+                      <h3 style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 4 }}>Post a Job</h3>
                       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 18 }}>Add photos and describe what needs to be done.</p>
 
                       {/* Multiple photo upload */}
                       <div style={{ marginBottom: 16 }}>
-                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4, textTransform: "uppercase" }}>Job Photos (minimum 3, up to 5)</label>
+                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4 }}>Job Photos (minimum 3, up to 5)</label>
                         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
                           {(pData.photoPreviews || []).map((src, i) => (
-                            <div key={i} style={{ position: "relative", width: 80, height: 80, borderRadius: 10, overflow: "hidden", border: `2px solid ${T.border}` }}>
+                            <div key={i} style={{ position: "relative", width: 80, height: 80, borderRadius: 6, overflow: "hidden", border: `2px solid ${T.border}` }}>
                               <img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="" />
                               <button onClick={() => {
                                 const newPreviews = (pData.photoPreviews || []).filter((_, j) => j !== i);
@@ -1588,7 +1590,7 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                             </div>
                           ))}
                           {(pData.photoPreviews || []).length < 5 && (
-                            <div onClick={() => document.getElementById("jp").click()} style={{ width: 80, height: 80, borderRadius: 10, background: T.surface2, border: `2px dashed ${T.border}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                            <div onClick={() => document.getElementById("jp").click()} style={{ width: 80, height: 80, borderRadius: 6, background: T.surface2, border: `2px dashed ${T.border}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                               <div style={{ fontSize: 24, color: T.muted }}>+</div>
                               <p style={{ fontSize: 9, fontWeight: 700, color: T.muted }}>Add Photo</p>
                             </div>
@@ -1615,8 +1617,8 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
 
                       {/* Video upload */}
                       <div style={{ marginBottom: 16 }}>
-                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4, textTransform: "uppercase" }}>Job Video (optional)</label>
-                        <div onClick={() => document.getElementById("jv").click()} style={{ width: "100%", padding: "14px", borderRadius: 12, background: T.surface2, border: `2px dashed ${T.border}`, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
+                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 8, letterSpacing: 0.4 }}>Job Video (optional)</label>
+                        <div onClick={() => document.getElementById("jv").click()} style={{ width: "100%", padding: "14px", borderRadius: 8, background: T.surface2, border: `2px dashed ${T.border}`, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
                           {pData.videoUrl
                             ? <p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>Video added</p>
                             : <>
@@ -1646,8 +1648,8 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                       <Field label="Job Title" icon="" T={T}><input style={iS(T)} placeholder="" value={pData.title || ""} onChange={e => up("title", e.target.value)} /></Field>
 
                       <div style={{ marginBottom: 14 }}>
-                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4, textTransform: "uppercase" }}>Description</label>
-                        <textarea placeholder="Additional details for your service pro." value={pData.description || ""} onChange={e => up("description", e.target.value)} style={{ width: "100%", minHeight: 90, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
+                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4 }}>Description</label>
+                        <textarea placeholder="Additional details for your service pro." value={pData.description || ""} onChange={e => up("description", e.target.value)} style={{ width: "100%", minHeight: 90, padding: "12px 14px", background: T.surface2, border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
                       </div>
 
                       <Btn onClick={() => pData.title && pData.category && (pData.photoPreviews || []).length >= 3 && setPStep(1)} disabled={!pData.title || !pData.category || (pData.photoPreviews || []).length < 3} T={T}>Continue</Btn>
@@ -1655,11 +1657,11 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                   )}
                   {pStep === 1 && (
                     <div>
-                      <h3 style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Job Details</h3>
+                      <h3 style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 4 }}>Job Details</h3>
                       <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 18 }}>More detail = better, more accurate bids.</p>
                       <div style={{ marginBottom: 14 }}>
-                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4, textTransform: "uppercase" }}>Describe the Job</label>
-                        <textarea placeholder="What needs to be done? Any details the handyman should know? Access instructions?" value={pData.description || ""} onChange={e => up("description", e.target.value)} style={{ width: "100%", minHeight: 100, padding: "12px 14px", background: T.surface2, border: `1.5px solid ${T.border}`, borderRadius: 10, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
+                        <label style={{ fontSize: 12, fontWeight: 700, color: T.muted, display: "block", marginBottom: 6, letterSpacing: 0.4 }}>Describe the Job</label>
+                        <textarea placeholder="What needs to be done? Any details the handyman should know? Access instructions?" value={pData.description || ""} onChange={e => up("description", e.target.value)} style={{ width: "100%", minHeight: 100, padding: "12px 14px", background: T.surface2, border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 13, fontWeight: 500, color: T.text, outline: "none", lineHeight: 1.6 }} />
                       </div>
                       <Field label="When do you need it?" icon="" T={T}>
                         <select style={{ ...iS(T), cursor: "pointer", colorScheme: "dark" }} value={pData.timeline || ""} onChange={e => up("timeline", e.target.value)}>
@@ -1687,10 +1689,10 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                       {user.first_name?.[0]}
                     </div>
                     <div style={{ flex: 1 }}>
-                      <p style={{ fontSize: 18, fontWeight: 800, color: T.text }}>{user.first_name} {user.last_name}</p>
+                      <p style={{ fontSize: 18, fontWeight: 700, color: T.text }}>{user.first_name} {user.last_name}</p>
                       <p style={{ fontSize: 12, color: T.muted, fontWeight: 600 }}>{user.city}</p>
                     </div>
-                    <button onClick={() => hEditingProfile ? setHEditingProfile(false) : hStartEdit()} style={{ background: T.green + "20", border: `1.5px solid ${T.green}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: T.green, cursor: "pointer" }}>
+                    <button onClick={() => hEditingProfile ? setHEditingProfile(false) : hStartEdit()} style={{ background: T.green + "20", border: `1px solid ${T.green}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: T.green, cursor: "pointer" }}>
                       {hEditingProfile ? "Cancel" : "Edit"}
                     </button>
                   </div>
@@ -1712,7 +1714,7 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
                   {!hEditingProfile && (
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                       {[["Phone", user.phone], ["Address", user.address], ["City", user.city], ["Zip", user.zip]].map(([l, v]) => v ? (
-                        <div key={l} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: T.surface2, borderRadius: 10 }}>
+                        <div key={l} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: T.surface2, borderRadius: 6 }}>
                           <span style={{ fontSize: 13, fontWeight: 600, color: T.text, flex: 1 }}>{l}</span>
                           <span style={{ fontSize: 12, color: T.muted, fontWeight: 500 }}>{v}</span>
                         </div>
@@ -1731,24 +1733,24 @@ function HomeownerDashboard({ T, dark, onToggleTheme, user, onLogout, defaultTab
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 200, display: "flex", alignItems: "flex-end" }} onClick={e => e.target === e.currentTarget && setSelectedJob(null)}>
           <div className="fu" style={{ background: T.card, borderRadius: "20px 20px 0 0", padding: 24, width: "100%", maxHeight: "88vh", overflowY: "auto", border: `1px solid ${T.border}` }}>
             <div style={{ width: 36, height: 4, background: T.border, borderRadius: 2, margin: "0 auto 18px" }} />
-            <h3 style={{ fontSize: 22, fontWeight: 800, color: T.text, marginBottom: 4 }}>Bids for "{selectedJob.title}"</h3>
+            <h3 style={{ fontSize: 22, fontWeight: 700, color: T.text, marginBottom: 4 }}>Bids for "{selectedJob.title}"</h3>
             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 18 }}>{jobBids.length} contractor{jobBids.length !== 1 ? "s" : ""} responded · sorted by price</p>
             {jobBids.length === 0
               ? <EmptyState T={T} icon="⏳" title="Waiting for bids" sub="Handymen in your area will see your job and respond soon." />
               : jobBids.map(bid => {
                 const accepted = selectedJob.accepted_contractor_id === bid.contractor_id;
                 return (
-                  <div key={bid.id} style={{ border: `1.5px solid ${accepted ? T.green : T.cardBorder}`, borderRadius: 14, padding: 16, marginBottom: 12, background: accepted ? T.greenBg : T.surface2 }}>
+                  <div key={bid.id} style={{ border: `1px solid ${accepted ? T.green : T.cardBorder}`, borderRadius: 8, padding: 16, marginBottom: 12, background: accepted ? T.greenBg : T.surface2 }}>
                     <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 10 }}>
                       <div style={{ width: 46, height: 46, borderRadius: "50%", background: T.accentGlow, border: `2px solid ${T.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}></div>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 2 }}>
-                          <p style={{ fontSize: 15, fontWeight: 800, color: T.text }}>{bid.contractor_name}</p>
+                          <p style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{bid.contractor_name}</p>
                           {bid.contractor_verified && <span style={{ background: T.green + "20", color: T.green, fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 4 }}> VERIFIED</span>}
                         </div>
                         <p style={{ fontSize: 11, color: T.muted, fontWeight: 600 }}>{timeAgo(bid.created_at)}</p>
                       </div>
-                      <div style={{ fontSize: 26, fontWeight: 800, color: T.accent }}>${bid.amount}</div>
+                      <div style={{ fontSize: 26, fontWeight: 700, color: T.accent }}>${bid.amount}</div>
                     </div>
                     {bid.note && <div style={{ background: T.surface, borderRadius: 8, padding: "10px 12px", marginBottom: 12, border: `1px solid ${T.border}` }}><p style={{ fontSize: 13, color: T.muted, fontWeight: 500, lineHeight: 1.55, fontStyle: "italic" }}>"{bid.note}"</p></div>}
                     {!selectedJob.accepted_contractor_id && <Btn variant="green" onClick={() => acceptBid(bid)} T={T}> Accept This Bid — ${bid.amount}</Btn>}
@@ -1773,7 +1775,7 @@ function PrivacyScreen({ T, dark, onToggleTheme, onBack }) {
     <div style={{ minHeight: "100vh", background: T.bg, paddingBottom: 40 }}>
       <Topbar T={T} dark={dark} onToggleTheme={onToggleTheme} onBack={onBack} />
       <div style={{ padding: "24px 20px", maxWidth: 600, margin: "0 auto" }}>
-        <p style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Privacy Policy</p>
+        <p style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 4 }}>Privacy Policy</p>
         <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 24 }}>Last updated May 2026</p>
         {[
           ["1. Information We Collect", "We collect information you provide when creating an account including your name, email address, phone number, city, and photos you upload. We also collect information about how you use the app such as jobs posted and bids submitted."],
@@ -1788,7 +1790,7 @@ function PrivacyScreen({ T, dark, onToggleTheme, onBack }) {
           ["10. Contact Us", "If you have questions about this privacy policy contact us at kyle@usehirehero.com"],
         ].map(([title, body]) => (
           <div key={title} style={{ marginBottom: 20 }}>
-            <p style={{ fontSize: 14, fontWeight: 800, color: T.text, marginBottom: 6 }}>{title}</p>
+            <p style={{ fontSize: 14, fontWeight: 700, color: T.text, marginBottom: 6 }}>{title}</p>
             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, lineHeight: 1.7 }}>{body}</p>
           </div>
         ))}
@@ -1805,7 +1807,7 @@ function TermsScreen({ T, dark, onToggleTheme, onBack }) {
     <div style={{ minHeight: "100vh", background: T.bg, paddingBottom: 40 }}>
       <Topbar T={T} dark={dark} onToggleTheme={onToggleTheme} onBack={onBack} />
       <div style={{ padding: "24px 20px", maxWidth: 600, margin: "0 auto" }}>
-        <p style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Terms of Service</p>
+        <p style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 4 }}>Terms of Service</p>
         <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 24 }}>Last updated May 2026</p>
 
         {[
@@ -1825,7 +1827,7 @@ function TermsScreen({ T, dark, onToggleTheme, onBack }) {
           ["14. Contact", "For questions about these terms contact kyle@usehirehero.com"],
         ].map(([title, body]) => (
           <div key={title} style={{ marginBottom: 20 }}>
-            <p style={{ fontSize: 14, fontWeight: 800, color: T.text, marginBottom: 6 }}>{title}</p>
+            <p style={{ fontSize: 14, fontWeight: 700, color: T.text, marginBottom: 6 }}>{title}</p>
             <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, lineHeight: 1.7 }}>{body}</p>
           </div>
         ))}
@@ -1885,7 +1887,7 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
 
   if (!authed) return (
     <div style={{ minHeight: "100vh", background: T.bg, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24 }}>
-      <p style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 24 }}>Admin Access</p>
+      <p style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 24 }}>Admin Access</p>
       <div style={{ width: "100%", maxWidth: 320 }}>
         <Field label="PIN" icon="" T={T}>
           <input style={iS(T)} type="password" placeholder="" value={pin} onChange={e => setPin(e.target.value)} onKeyDown={e => e.key === "Enter" && (pin === ADMIN_PIN ? (setAuthed(true), load()) : setPin(""))} />
@@ -1900,24 +1902,24 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
     <div style={{ minHeight: "100vh", background: T.bg, paddingBottom: 40 }}>
       <Topbar T={T} dark={dark} onToggleTheme={onToggleTheme} onBack={onBack} />
       <div style={{ padding: "20px 16px" }}>
-        <p style={{ fontSize: 24, fontWeight: 800, color: T.text, marginBottom: 4 }}>Admin Panel</p>
+        <p style={{ fontSize: 24, fontWeight: 700, color: T.text, marginBottom: 4 }}>Admin Panel</p>
         <p style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginBottom: 14 }}>Manage your platform</p>
 
         {/* Stats Dashboard */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
-          <div style={{ background: T.card, borderRadius: 12, padding: "14px 16px", border: `1px solid ${T.border}` }}>
-            <p style={{ fontSize: 24, fontWeight: 800, color: T.accent }}>{contractors.length}</p>
-            <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>Total Service Pros</p>
+          <div style={{ background: T.card, borderRadius: 8, padding: "14px 16px", border: `1px solid ${T.border}` }}>
+            <p style={{ fontSize: 24, fontWeight: 700, color: T.accent }}>{contractors.length}</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, letterSpacing: 0 }}>Total Service Pros</p>
           </div>
-          <div style={{ background: T.card, borderRadius: 12, padding: "14px 16px", border: `1px solid ${T.border}` }}>
-            <p style={{ fontSize: 24, fontWeight: 800, color: T.green }}>{jobs.length}</p>
-            <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>Total Jobs</p>
+          <div style={{ background: T.card, borderRadius: 8, padding: "14px 16px", border: `1px solid ${T.border}` }}>
+            <p style={{ fontSize: 24, fontWeight: 700, color: T.green }}>{jobs.length}</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: T.muted, letterSpacing: 0 }}>Total Jobs</p>
           </div>
         </div>
 
         {/* Pros by category */}
-        <div style={{ background: T.card, borderRadius: 12, padding: "14px 16px", border: `1px solid ${T.border}`, marginBottom: 16 }}>
-          <p style={{ fontSize: 13, fontWeight: 800, color: T.text, marginBottom: 12 }}>Service Pros by Category</p>
+        <div style={{ background: T.card, borderRadius: 8, padding: "14px 16px", border: `1px solid ${T.border}`, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, fontWeight: 700, color: T.text, marginBottom: 12 }}>Service Pros by Category</p>
           {CATEGORIES.map(cat => {
             const count = contractors.filter(c => {
               try { return (JSON.parse(c.trades || "[]")).includes(cat.id); } catch { return false; }
@@ -1932,13 +1934,13 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
         </div>
 
         {/* Admin Tabs */}
-        <div style={{ display: "flex", background: T.surface, borderRadius: 12, padding: 4, border: `1px solid ${T.border}`, marginBottom: 16 }}>
+        <div style={{ display: "flex", background: T.surface, borderRadius: 8, padding: 4, border: `1px solid ${T.border}`, marginBottom: 16 }}>
           {[["contractors", "Contractors"], ["jobs", "Jobs"]].map(([t, l]) => (
-            <button key={t} onClick={() => setAdminTab(t)} style={{ flex: 1, padding: "10px", borderRadius: 10, border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", background: adminTab === t ? T.accent : "transparent", color: adminTab === t ? "#fff" : T.muted }}>{l}</button>
+            <button key={t} onClick={() => setAdminTab(t)} style={{ flex: 1, padding: "10px", borderRadius: 6, border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", background: adminTab === t ? T.accent : "transparent", color: adminTab === t ? "#17120e" : T.muted }}>{l}</button>
           ))}
         </div>
 
-        {msg && <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 14 }}><p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>{msg}</p></div>}
+        {msg && <div style={{ background: T.greenBg, border: `1px solid ${T.greenBorder}`, borderRadius: 6, padding: "10px 14px", marginBottom: 14 }}><p style={{ fontSize: 13, fontWeight: 700, color: T.green }}>{msg}</p></div>}
 
         {loading ? <Spinner T={T} /> : (
           <>
@@ -1946,11 +1948,11 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
               contractors.length === 0
                 ? <EmptyState T={T} icon="" title="No contractors yet" sub="Contractors will appear here once they sign up." />
                 : contractors.map(c => (
-                  <div key={c.id} style={{ background: T.card, borderRadius: 14, padding: 16, marginBottom: 12, border: `1.5px solid ${c.verified ? T.green : T.border}` }}>
+                  <div key={c.id} style={{ background: T.card, borderRadius: 8, padding: 16, marginBottom: 12, border: `1px solid ${c.verified ? T.green : T.border}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
                       <div style={{ width: 44, height: 44, borderRadius: "50%", background: T.accentGlow, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, flexShrink: 0 }}>{c.first_name?.[0]}</div>
                       <div style={{ flex: 1 }}>
-                        <p style={{ fontSize: 15, fontWeight: 800, color: T.text }}>{c.first_name} {c.last_name}</p>
+                        <p style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{c.first_name} {c.last_name}</p>
                         <p style={{ fontSize: 12, color: T.muted, fontWeight: 600 }}>{c.email}</p>
                         <p style={{ fontSize: 11, color: T.muted, fontWeight: 500 }}>{c.business_name} · {c.city}</p>
                       </div>
@@ -1962,7 +1964,7 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
                       <Btn variant={c.verified ? "secondary" : "primary"} onClick={() => toggleVerify(c)} T={T} style={{ flex: 2 }}>
                         {c.verified ? "Remove Verification" : "Verify Contractor"}
                       </Btn>
-                      <button onClick={() => deleteContractor(c)} style={{ flex: 1, padding: "12px", borderRadius: 10, border: `1.5px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Delete</button>
+                      <button onClick={() => deleteContractor(c)} style={{ flex: 1, padding: "12px", borderRadius: 6, border: `1px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Delete</button>
                     </div>
                   </div>
                 ))
@@ -1972,15 +1974,15 @@ function AdminScreen({ T, dark, onToggleTheme, onBack }) {
               jobs.length === 0
                 ? <EmptyState T={T} icon="" title="No jobs yet" sub="Jobs will appear here once homeowners start posting." />
                 : jobs.map(job => (
-                  <div key={job.id} style={{ background: T.card, borderRadius: 14, padding: 16, marginBottom: 12, border: `1px solid ${T.border}` }}>
-                    {job.photo_url && <img src={job.photo_url} alt="" style={{ width: "100%", height: 140, objectFit: "cover", borderRadius: 10, marginBottom: 12 }} />}
+                  <div key={job.id} style={{ background: T.card, borderRadius: 8, padding: 16, marginBottom: 12, border: `1px solid ${T.border}` }}>
+                    {job.photo_url && <img src={job.photo_url} alt="" style={{ width: "100%", height: 140, objectFit: "cover", borderRadius: 6, marginBottom: 12 }} />}
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-                      <p style={{ fontSize: 15, fontWeight: 800, color: T.text }}>{job.title}</p>
+                      <p style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{job.title}</p>
                       <span style={{ fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 6, background: T.accentGlow, color: T.accent }}>{job.status}</span>
                     </div>
                     <p style={{ fontSize: 12, color: T.muted, fontWeight: 600, marginBottom: 4 }}>{job.homeowner_name} · {job.city}</p>
                     <p style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginBottom: 12, lineHeight: 1.5 }}>{job.description}</p>
-                    <button onClick={() => deleteJob(job)} style={{ width: "100%", padding: "12px", borderRadius: 10, border: `1.5px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Delete Job</button>
+                    <button onClick={() => deleteJob(job)} style={{ width: "100%", padding: "12px", borderRadius: 6, border: `1px solid ${T.red}40`, background: T.redBg, color: T.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Delete Job</button>
                   </div>
                 ))
             )}
