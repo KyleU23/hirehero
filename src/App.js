@@ -260,6 +260,52 @@ function Topbar({ T, user, onLogout, dark, onToggleTheme, onBack, onHome, onSwit
   );
 }
 
+const HERO_SLIDES = [
+  { src: UNSPLASH.home, label: "Home projects" },
+  { src: UNSPLASH.tools, label: "Handyman" },
+  { src: UNSPLASH.powerwash, label: "Power washing" },
+  { src: UNSPLASH.hero, label: "Home projects" },
+];
+
+function LandingHero({ T, onSelect }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI(p => (p + 1) % HERO_SLIDES.length), 5000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div style={{ position: "relative", minHeight: 560, overflow: "hidden", background: T.surface2 }}>
+      {HERO_SLIDES.map((sl, k) => (
+        <img key={k} src={sl.src} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: k === i ? 1 : 0, transition: "opacity 1.2s ease" }} />
+      ))}
+      <div style={{ position: "absolute", inset: 0, background: "rgba(21,24,27,0.62)" }} />
+      <div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "80px 24px 28px" }}>
+        <h1 style={{ fontSize: "clamp(36px,9vw,56px)", fontWeight: 700, color: "#fff", lineHeight: 1.05, marginBottom: 14 }}>
+          Get it fixed by a local pro.
+        </h1>
+        <p style={{ fontSize: 16, fontWeight: 500, color: "rgba(255,255,255,0.88)", lineHeight: 1.5, maxWidth: 420, marginBottom: 24 }}>
+          Post your job with photos. Local pros send you their price. You pick who to hire.
+        </p>
+        <div style={{ background: "#fff", borderRadius: 14, padding: 14, display: "flex", flexDirection: "column", gap: 10, maxWidth: 480 }}>
+          <button onClick={() => onSelect("homeowner", "signup")} style={{ width: "100%", padding: "16px", borderRadius: 10, border: "none", background: T.accent, color: "#17120e", fontSize: 16, fontWeight: 700, cursor: "pointer" }}>
+            Post a job
+          </button>
+          <button onClick={() => onSelect("contractor", "signup")} style={{ width: "100%", padding: "14px", borderRadius: 10, border: "1px solid #cfd3d8", background: "#fff", color: "#15181b", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>
+            I'm a pro looking for jobs
+          </button>
+        </div>
+        <p style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.85)", marginTop: 14, maxWidth: 480 }}>
+          Pros show proof of insurance. Your phone number stays private until you accept a bid.
+        </p>
+        <p style={{ fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.85)", marginTop: 28 }}>
+          Handyman, power washing, painting, junk removal. Now open in Marysville, OH.
+        </p>
+      </div>
+      <div style={{ position: "absolute", right: 16, bottom: 14, background: "rgba(21,24,27,0.75)", borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 600, color: "#fff" }}>{HERO_SLIDES[i].label}</div>
+    </div>
+  );
+}
+
 function Btn({ children, onClick, variant = "primary", disabled, T, style: sx = {} }) {
   const base = {
     width: "100%", padding: "14px 20px", borderRadius: 8,
@@ -402,77 +448,10 @@ function WelcomeScreen({ T, dark, onToggleTheme, onSelect, onLogin, onDashboard,
         </div>
       </div>
 
-      {/* Hero */}
-      <div style={{ position: "relative", overflow: "hidden" }}>
-        {/* Background image */}
-        <div style={{ position: "relative", height: 420, overflow: "hidden" }}>
-          <img src={UNSPLASH.hero} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          <div style={{ position: "absolute", inset: 0, background: dark ? "linear-gradient(to bottom, rgba(21,24,27,0.4) 0%, rgba(21,24,27,0.95) 100%)" : "linear-gradient(to bottom, rgba(21,24,27,0.3) 0%, rgba(15,23,42,0.9) 100%)" }} />
+      <LandingHero T={T} onSelect={onSelect} />
 
-          {/* Hero text over image */}
-          <div className="fu" style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 24px 32px", paddingTop: "80px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", borderRadius: 6, padding: "6px 14px", marginBottom: 16, border: "1px solid rgba(255,255,255,0.15)" }}>
-              <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#3fb950", animation: "shimmer 2s infinite" }} />
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: 0 }}>Now launching in Marysville, OH</span>
-            </div>
-            <h1 style={{ fontSize: "clamp(28px,6vw,40px)", fontWeight: 700, color: "#fff", lineHeight: 1.1, letterSpacing: -0.5, marginBottom: 12, textAlign: "center" }}>
-              The Safer &<br />
-              Smarter Way<br />
-              to Hire.
-            </h1>
-            <p style={{ fontSize: 15, fontWeight: 500, color: "rgba(255,255,255,0.75)", lineHeight: 1.6, maxWidth: 340, textAlign: "center" }}>
-              The easiest way to connect homeowners with trusted local pros.
-            </p>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "#f0b429", textAlign: "center", marginTop: 10, letterSpacing: 0 }}>
-              Handyman · Power Washing · Painting · Junk Removal
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Role selection */}
-      <div className="fu" style={{ padding: "28px 20px 0" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, color: T.muted, letterSpacing: 0, marginBottom: 14, textAlign: "center" }}>Get started as a</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-
-          {/* Homeowner card */}
-          <button onClick={() => onSelect("homeowner", "signup")} style={{
-            background: T.card, border: `1px solid ${T.cardBorder}`,
-            borderRadius: 8, padding: 0, cursor: "pointer", overflow: "hidden",
-            textAlign: "center", transition: "transform 0.2s, box-shadow 0.2s",
-          }}>
-            <div style={{ position: "relative", height: 120, overflow: "hidden" }}>
-              <img src={UNSPLASH.home} alt="Home" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(21,24,27,0.3) 0%, rgba(15,23,42,0.75) 100%)" }} />
-              <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                <p style={{ fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Homeowner</p>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Post a job, get bids, hire a local pro</p>
-              </div>
-            </div>
-          </button>
-
-          {/* Contractor card */}
-          <button onClick={() => onSelect("contractor", "signup")} style={{
-            background: T.card, border: `1px solid ${T.cardBorder}`,
-            borderRadius: 8, padding: 0, cursor: "pointer", overflow: "hidden",
-            textAlign: "center", transition: "transform 0.2s",
-          }}>
-            <div style={{ position: "relative", height: 120, overflow: "hidden", display: "flex" }}>
-              <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
-                <img src={UNSPLASH.tools} alt="Tools" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              </div>
-              <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
-                <img src={UNSPLASH.powerwash} alt="Power Washing" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              </div>
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(21,24,27,0.2) 0%, rgba(15,23,42,0.8) 100%)" }} />
-              <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                <p style={{ fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Service Pro</p>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Browse jobs, place bids, get hired</p>
-              </div>
-            </div>
-          </button>
-        </div>
-
+      {/* How it works */}
+      <div className="fu" style={{ padding: "8px 20px 0" }}>
         {/* How it works strip */}
         <div style={{ margin: "40px 0 0", background: T.surface2, borderRadius: 8, padding: "20px 18px", border: `1px solid ${T.border}` }}>
           <p style={{ fontSize: 12, fontWeight: 700, color: T.muted, letterSpacing: 0, marginBottom: 16 }}>How It Works</p>
